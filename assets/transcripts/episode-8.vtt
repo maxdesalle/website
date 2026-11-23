@@ -1,0 +1,1033 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.500
+Hi.
+
+00:00:00.500 --> 00:00:03.311
+Hey, it's good to be here.
+
+00:00:03.311 --> 00:00:06.148
+Let's start with Tachyon. What's Tachyon?
+
+00:00:06.148 --> 00:00:13.029
+Tachyon is Zcash's next shielded pool. So we've been building it for about a year now.
+
+00:00:13.029 --> 00:00:18.710
+And the goal is to use some cutting edge cryptography, specifically recursive proofs,
+
+00:00:18.710 --> 00:00:23.613
+to solve some scalability challenges that Zcash has currently with its private transactions.
+
+00:00:23.613 --> 00:00:28.734
+The main thing that we're trying to do is just allow for higher TPS.
+
+00:00:28.734 --> 00:00:33.711
+Right now if you send a shielded payment in Zcash, it's about,
+
+00:00:33.711 --> 00:00:37.898
+let's say on average, about seven kilobyte proofs that you have to,
+
+00:00:37.898 --> 00:00:41.528
+zk-SNARK proofs, and you have to put in your transaction and broadcast.
+
+00:00:41.528 --> 00:00:46.302
+We're trying to make it so that those proofs can be stripped out of transactions and
+
+00:00:46.302 --> 00:00:51.518
+the transactions can still appear in the blocks and be validated like normal by substituting
+
+00:00:51.518 --> 00:00:57.393
+them with aggregate transactions, and so we can put more transactions in the blocks.
+
+00:00:57.393 --> 00:01:01.036
+So does that mean that you're basically trying to compress...
+
+00:01:01.036 --> 00:01:04.677
+Essentially ZK proof is compressing a transaction into this proof,
+
+00:01:04.677 --> 00:01:10.193
+and now we're trying to compress each of these proofs again in another larger proof?
+
+00:01:10.193 --> 00:01:13.168
+Right, so there's a couple layers to it.
+
+00:01:13.168 --> 00:01:19.508
+There's the first layer, is that right now in Zcash, if you send a transaction with...
+
+00:01:19.508 --> 00:01:23.539
+It depends on how many things you're doing in your transaction,
+
+00:01:23.539 --> 00:01:28.060
+often it's not in your control, but it can vary in size.
+
+00:01:28.060 --> 00:01:31.440
+The first thing that we're doing is we're making it so your transactions,
+
+00:01:31.440 --> 00:01:35.520
+the proofs that you're putting in them, are actually the same no matter what you're doing
+
+00:01:35.520 --> 00:01:37.880
+in your transaction. So it's a fixed size.
+
+00:01:37.880 --> 00:01:42.500
+The second thing is that when your transaction is being mined,
+
+00:01:42.500 --> 00:01:49.267
+the proofs are being verified by other proofs, and those proofs are being placed in the blocks.
+
+00:01:49.267 --> 00:01:53.167
+And so the proofs you're putting in your transaction could be removed.
+
+00:01:53.167 --> 00:01:57.426
+Right. So in the long run then, what does the Zcash chain then become?
+
+00:01:57.426 --> 00:02:02.320
+Because my understanding is, for example, memos are then moving off chain.
+
+00:02:02.320 --> 00:02:06.720
+What does that look like? What actually remains on chain and what then goes off chain?
+
+00:02:06.720 --> 00:02:14.640
+So the main thing that remains on chain that matters is these objects that we still have
+
+00:02:14.640 --> 00:02:21.416
+today, are called nullifiers, run events, and those are used for state transitions for
+
+00:02:21.416 --> 00:02:26.100
+the nodes. So the nodes have to read those, process them, and then after a certain amount
+
+00:02:26.100 --> 00:02:31.800
+of time they can throw them away. The rest of the content of the transaction is also
+
+00:02:31.800 --> 00:02:39.811
+prunable, and so the only utility of it is to be able to read back from the blockchain
+
+00:02:39.811 --> 00:02:45.208
+and recover your funds. There's nothing else that's left of any use to it.
+
+00:02:45.208 --> 00:02:49.526
+Got it. So the Zcash blockchain just essentially becomes these nullifiers,
+
+00:02:49.526 --> 00:02:54.830
+commitments, and then on the off-chain layer basically we'll have these archival nodes,
+
+00:02:54.830 --> 00:02:59.333
+I'm assuming, where when you want to recover a wallet that's been there for a while,
+
+00:02:59.333 --> 00:03:02.640
+you call that node essentially and they feed you the necessary data?
+
+00:03:02.640 --> 00:03:07.742
+Right, like a rough analogy, yeah. So it depends on how the wallet works,
+
+00:03:07.742 --> 00:03:13.379
+but generally what we anticipate will be the case is that you're gonna have these servers
+
+00:03:13.379 --> 00:03:19.140
+that use this fancy cryptography, PIR and stuff, that you can ask for assistance in querying
+
+00:03:19.140 --> 00:03:22.880
+what's actually on the chain by these archival nodes.
+
+00:03:22.880 --> 00:03:24.880
+And yeah, for the roster.
+
+00:03:24.880 --> 00:03:29.232
+Right. So, and then these archival nodes, will they look like...
+
+00:03:29.232 --> 00:03:36.503
+So the work we do with Tachyon is on enabling the protocol more broadly to be able to
+
+00:03:36.503 --> 00:03:44.020
+support high TPS transactions, because with Tachyon we're removing bottlenecks from the cryptography.
+
+00:03:44.020 --> 00:03:50.152
+So it becomes the same problem at the chain level as every other blockchain has to deal
+
+00:03:50.152 --> 00:03:55.706
+with, for, you know, what does Solana deal with right now, how big their blocks are and
+
+00:03:55.706 --> 00:03:57.803
+their state growth and all these other problems.
+
+00:03:57.803 --> 00:04:02.714
+So we want to at the very least have the same problem that they're having.
+
+00:04:02.714 --> 00:04:08.048
+And assuming that we can address the problem in the same way or a better way,
+
+00:04:08.048 --> 00:04:12.095
+ideally, totally not my wheelhouse what we do with that, and there's some amazing people
+
+00:04:12.095 --> 00:04:15.010
+working on Zcash, are convinced that we can pull it off.
+
+00:04:15.010 --> 00:04:19.388
+What I want to make sure is that the cryptography underneath it is not the blocker.
+
+00:04:19.388 --> 00:04:20.782
+Yeah, it's not the bottleneck.
+
+00:04:20.782 --> 00:04:24.951
+Okay, that makes sense. And then, so coming back then to Tachyon,
+
+00:04:24.951 --> 00:04:26.395
+what is oblivious sync?
+
+00:04:26.395 --> 00:04:31.616
+Oblivious sync is a slightly overcomplicated way of describing one of these archival nodes.
+
+00:04:31.616 --> 00:04:37.293
+I think that what it's turned into in Tachyon is it's turned into a server that just
+
+00:04:37.293 --> 00:04:41.033
+answers very simple queries about a portion of the blockchain,
+
+00:04:41.033 --> 00:04:44.534
+and these services are not trusted at all.
+
+00:04:44.534 --> 00:04:49.634
+So the client in Tachyon, the wallet, will ask the server, hey,
+
+00:04:49.634 --> 00:04:56.174
+I have money, or I might have money that existed on chain at this time,
+
+00:04:56.174 --> 00:05:01.478
+and I need you to prove or help me prove that I didn't spend it.
+
+00:05:01.478 --> 00:05:05.830
+And it can send back a very short certification of that as a fact,
+
+00:05:05.830 --> 00:05:08.758
+that you didn't do that, without learning anything about your transactions.
+
+00:05:08.758 --> 00:05:11.552
+Right, not learning anything about your transaction history.
+
+00:05:11.552 --> 00:05:13.644
+That's the only utility they serve.
+
+00:05:13.644 --> 00:05:16.428
+Yeah. And that's done using PIR, right?
+
+00:05:16.428 --> 00:05:22.260
+So you don't need PIR for it. That's the awesome thing about the oblivious sync stuff,
+
+00:05:22.260 --> 00:05:26.190
+is that your questions, your queries in PIR, are usually, obviously,
+
+00:05:26.190 --> 00:05:32.150
+you don't want the server knowing that you're asking about a certain key or something
+
+00:05:32.150 --> 00:05:37.804
+like that. But with oblivious sync, the key you're asking for the service is not linkable
+
+00:05:37.804 --> 00:05:40.119
+to anything else you're doing.
+
+00:05:40.119 --> 00:05:45.557
+So you're asking the service to help you prove that you haven't spent your funds,
+
+00:05:45.557 --> 00:05:50.305
+but you're doing so by questioning it in a way it fundamentally doesn't learn anything
+
+00:05:50.305 --> 00:05:55.500
+about your wallet in the first place. So you don't need heavy cryptography like PIR.
+
+00:05:55.500 --> 00:05:58.060
+So where does the PIR come into play?
+
+00:05:58.060 --> 00:06:04.460
+PIR comes into play for the payment protocol, for example, learning when there are payments
+
+00:06:04.460 --> 00:06:10.789
+on chain you want to be able to find out occurred without having to read the blockchain yourself.
+
+00:06:10.789 --> 00:06:17.035
+Right now all the wallets in Zcash scan the entire blockchain to find payments that we've received.
+
+00:06:17.035 --> 00:06:22.345
+With PIR you ask the service for payments that are tagged in a certain way,
+
+00:06:22.345 --> 00:06:23.720
+for example.
+
+00:06:23.720 --> 00:06:27.360
+And obviously, you don't want the service to know the tag you're looking for,
+
+00:06:27.360 --> 00:06:29.020
+because that's the transaction you're looking for.
+
+00:06:29.020 --> 00:06:35.176
+That's where PIR comes in handy. And it solves that problem by literally giving you the
+
+00:06:35.176 --> 00:06:39.480
+answer without the service actually learning the transaction.
+
+00:06:39.480 --> 00:06:43.720
+So what is a payment protocol then? Is that separate from the chain?
+
+00:06:43.720 --> 00:06:47.308
+Right. So there's a decoupling happening with this protocol,
+
+00:06:47.308 --> 00:06:50.911
+with Tachyon, where Tachyon is a shielded protocol.
+
+00:06:50.911 --> 00:06:56.625
+So it dictates all this cryptographic stuff that has to do with custody,
+
+00:06:56.625 --> 00:07:02.624
+authorization of moving funds around, things like that, the zero-knowledge proofs and
+
+00:07:02.624 --> 00:07:08.716
+all that. That gets decoupled from the part of the protocol that communicates between
+
+00:07:08.716 --> 00:07:10.495
+wallets information about payments.
+
+00:07:10.495 --> 00:07:16.862
+So how do I get a memo to my recipient? How do I let my recipient know they've been paid,
+
+00:07:16.862 --> 00:07:20.004
+so that they can spend the money that I paid them, privately?
+
+00:07:20.004 --> 00:07:26.383
+That is its own question, and there's actually many different ways to do a payment protocol
+
+00:07:26.383 --> 00:07:27.351
+in different situations.
+
+00:07:27.351 --> 00:07:33.511
+So the archival node system is one payment protocol, that is an example of a payment protocol?
+
+00:07:33.511 --> 00:07:37.700
+A system, a technique that could be used by several different payment protocols.
+
+00:07:37.700 --> 00:07:38.600
+Yeah, quite right.
+
+00:07:38.600 --> 00:07:43.239
+Yeah, that makes sense. Is Tachyon sort of the first iteration of other upgrades,
+
+00:07:43.239 --> 00:07:45.917
+or is it the end state?
+
+00:07:45.917 --> 00:07:52.050
+Yeah, no, Tachyon is really exciting because it does a lot of different things.
+
+00:07:52.050 --> 00:07:57.628
+So the one thing it's doing is it's decoupling these protocols from each other,
+
+00:07:57.628 --> 00:08:02.834
+so that we can have different payment protocols running on the same shielded protocol.
+
+00:08:02.834 --> 00:08:07.293
+That's really important. We should always design our shielded pools like this in the future.
+
+00:08:07.293 --> 00:08:10.843
+The other thing it's doing is it's solving the state growth problem,
+
+00:08:10.843 --> 00:08:16.291
+and is solving it in a way that doesn't require any crazy cryptography at all.
+
+00:08:16.291 --> 00:08:22.665
+So in the future, when we want to move to post-quantum zero-knowledge proving scheme,
+
+00:08:22.665 --> 00:08:29.001
+like for soundness reasons, we can do that by just substituting the SNARK and then the
+
+00:08:29.001 --> 00:08:33.926
+underlying cryptographic primitives without changing the architecture at all.
+
+00:08:33.926 --> 00:08:40.855
+And so Tachyon is basically testing out this architecture and showing that it can scale,
+
+00:08:40.855 --> 00:08:44.880
+and giving us that opportunity to get some field experience with it,
+
+00:08:44.880 --> 00:08:49.420
+so that we can actually just hot swap in components that are post-quantum,
+
+00:08:49.420 --> 00:08:53.144
+and we can understand exactly what the performance trade-offs are and things like that.
+
+00:08:53.144 --> 00:08:55.283
+So it eases us into that realm.
+
+00:08:55.283 --> 00:09:00.910
+The other thing it's doing at the same time is it's reverse compatible with a lot of
+
+00:09:00.910 --> 00:09:05.336
+the cryptography. So our hardware wallets and things like that all use the same cryptography,
+
+00:09:05.336 --> 00:09:09.398
+and it's a little bit easier to deal with the upgrade.
+
+00:09:09.398 --> 00:09:15.293
+Right. So there will be a post-quantum Tachyon 2.0 upgrade at some point that focused
+
+00:09:15.293 --> 00:09:20.096
+just on the quantum part, or will there also be additional scalability upgrades that
+
+00:09:20.096 --> 00:09:24.544
+you're looking at? Because right now, if you're removing everything except nullifiers
+
+00:09:24.544 --> 00:09:30.401
+and commitments, how much further can it get with just the raw cryptography?
+
+00:09:30.401 --> 00:09:33.988
+With Tachyon you can't really get much further.
+
+00:09:33.988 --> 00:09:37.906
+If you're looking just for scale improvements for private payments,
+
+00:09:37.906 --> 00:09:41.935
+there's nothing else to optimize. That's the thing about Tachyon,
+
+00:09:41.935 --> 00:09:46.720
+is it's actually fixing the only thing that's asymptotically out of control,
+
+00:09:46.720 --> 00:09:49.120
+which is this nullifier set that's growing.
+
+00:09:49.120 --> 00:09:54.145
+Once that's fixed, there's nothing else that you can do, except adding possibly programmability
+
+00:09:54.145 --> 00:10:01.582
+of some sort into the core protocol to enable L2-based things or something like that.
+
+00:10:01.582 --> 00:10:05.157
+Those would be the only scalability improvements you could make,
+
+00:10:05.157 --> 00:10:11.640
+which possibly we want to do that. But in terms of the actual on-chain shielded transactions,
+
+00:10:11.640 --> 00:10:15.960
+there's nothing else to optimize after that.
+
+00:10:15.960 --> 00:10:18.347
+You're just talking about pure security.
+
+00:10:18.347 --> 00:10:23.593
+We might want to switch from one zero-knowledge proving scheme to a different one.
+
+00:10:23.593 --> 00:10:27.560
+You could argue, oh, you know, there's lattice-based SNARKs or whatever,
+
+00:10:27.560 --> 00:10:31.760
+let's switch to that because they're a little bit smaller and it increases our TPS or whatever.
+
+00:10:31.760 --> 00:10:35.513
+That's its own question, security and performance in that sense.
+
+00:10:35.513 --> 00:10:38.527
+But in terms of an architecture, Tachyon is...
+
+00:10:38.527 --> 00:10:41.749
+There's nothing else to take Zerocash any further.
+
+00:10:41.749 --> 00:10:46.360
+Yeah. But then where do the gains then come from?
+
+00:10:46.360 --> 00:10:50.571
+Because my understanding is that Tachyon is about two orders of magnitude more scalability.
+
+00:10:50.571 --> 00:10:56.544
+Where do then the additional gains come from to get you 50,000 transactions per second?
+
+00:10:56.544 --> 00:11:01.029
+So the sense in which Tachyon is two orders of magnitude better,
+
+00:11:01.029 --> 00:11:07.305
+it's hard to actually... It's not linear like that, because Tachyon's tackling this state
+
+00:11:07.305 --> 00:11:10.402
+growth problem, which isn't comparable like that.
+
+00:11:10.402 --> 00:11:16.630
+When we say that Tachyon will enable, let's say, 150 TPS or something like that on the
+
+00:11:16.630 --> 00:11:22.214
+base chain as it is today, is because of those artificial limits today that we have.
+
+00:11:22.214 --> 00:11:29.093
+Base chain, we can increase block sizes and make them more frequent easily in a post-Tachyon
+
+00:11:29.093 --> 00:11:32.465
+world, just by optimizing it to death, basically.
+
+00:11:32.465 --> 00:11:38.867
+All of the capacity increases happen post-Tachyon, or it's not going to be due to Tachyon.
+
+00:11:38.867 --> 00:11:42.820
+Tachyon is just getting out of the way of the ones that we actually need on the chain.
+
+00:11:42.820 --> 00:11:46.303
+Right, right. Yeah, so Tachyon is just really optimizing all the cryptographies,
+
+00:11:46.303 --> 00:11:48.898
+which just becomes essentially an engineering problem.
+
+00:11:48.898 --> 00:11:49.509
+Yes, exactly.
+
+00:11:49.509 --> 00:11:53.447
+Where does Zakura then fit into this? Is it a good analogy that,
+
+00:11:53.447 --> 00:11:57.453
+you know, Tachyon's sort of tackling the size of the transaction,
+
+00:11:57.453 --> 00:12:02.220
+the cryptography, then Zakura is about how to communicate that transaction as fast as possible?
+
+00:12:02.220 --> 00:12:07.406
+Yeah, Zakura is essentially the solution to the engineering problem,
+
+00:12:07.406 --> 00:12:12.388
+right? So every single problem that we have with the P2P network,
+
+00:12:12.388 --> 00:12:16.691
+with the consensus protocol, in terms of just building consensus around changes,
+
+00:12:16.691 --> 00:12:22.034
+all of the things that prevent us from making changes to the actual consensus protocol
+
+00:12:22.034 --> 00:12:28.434
+that I worried about doing, we're getting Zakura to actually fix those problems,
+
+00:12:28.434 --> 00:12:29.588
+make it practical.
+
+00:12:29.588 --> 00:12:35.179
+Just like we did with the rugs and the block intervals by three times.
+
+00:12:35.179 --> 00:12:42.444
+That was only possible really because of a bunch of optimizations that took place in
+
+00:12:42.444 --> 00:12:50.208
+the node implementation, because there are just tons of holes and attacks and denial
+
+00:12:50.208 --> 00:12:54.259
+of service vectors and all sorts of just random stuff.
+
+00:12:54.259 --> 00:12:58.532
+Already reducing the block times increases orphan rates, for example,
+
+00:12:58.532 --> 00:13:02.940
+on the network. So we have to make it as good as possible.
+
+00:13:02.940 --> 00:13:06.780
+We have to solve all these engineering problems no matter what we do with the consensus.
+
+00:13:06.780 --> 00:13:11.792
+Yeah, that makes sense. And then what is the endgame for Zakura?
+
+00:13:11.792 --> 00:13:17.427
+What will Zakura look like in, you know, a few years?
+
+00:13:17.427 --> 00:13:23.002
+Are we still in the traditional blockchain paradigm where you're just running your node
+
+00:13:23.002 --> 00:13:27.620
+and, you know, it's sort of doing its thing, or build different nodes and different...
+
+00:13:27.620 --> 00:13:29.540
+What will that all look like?
+
+00:13:29.540 --> 00:13:35.189
+I'm hoping that in the future we have a diversity of node software running on a diversity
+
+00:13:35.189 --> 00:13:41.140
+of platforms, to increase the chance that we identify consensus halts and things like that.
+
+00:13:41.140 --> 00:13:48.080
+My goal definitely isn't to look two years from now and see what does Zakura itself look like.
+
+00:13:48.080 --> 00:13:54.960
+It's what does Zcash look like in two years, and how can Zakura cause Zcash to look like that.
+
+00:13:54.960 --> 00:13:59.100
+That's the goal. If Zakura can pull it off or help enable it,
+
+00:13:59.100 --> 00:14:03.042
+perfect. It's a means to an end. Yeah, for me, really.
+
+00:14:03.042 --> 00:14:04.624
+Yeah, that makes sense.
+
+00:14:04.624 --> 00:14:10.216
+So all the scalability improvements, all the, for example, using it as a testing ground
+
+00:14:10.216 --> 00:14:13.486
+and a staging ground for all the work that we're doing with Tachyon,
+
+00:14:13.486 --> 00:14:20.060
+being able to very aggressively do architectural changes to the P2P stack and things
+
+00:14:20.060 --> 00:14:23.960
+like that, in line with the research and development that we're doing for the scalability
+
+00:14:23.960 --> 00:14:30.440
+upgrades, is fantastic. We wouldn't be able to have the agility that we have in addressing
+
+00:14:30.440 --> 00:14:35.111
+scalability problems, security problems, you know, things like resisting quantum computers
+
+00:14:35.111 --> 00:14:37.680
+and AI advances and things like that.
+
+00:14:37.680 --> 00:14:45.496
+We need to have node software that we can hammer on right now and get things moving quickly.
+
+00:14:45.496 --> 00:14:52.218
+And so that's why I think, yeah, that's my hope, that Zakura is just enabling a really
+
+00:14:52.218 --> 00:14:57.728
+awesome future for Zcash, and that we're not really just trying to make Zakura super
+
+00:14:57.728 --> 00:14:59.420
+awesome on its own.
+
+00:14:59.420 --> 00:15:05.920
+Yeah, yeah, yeah. So then moving back to quantum, what is the current state of quantum,
+
+00:15:05.920 --> 00:15:08.740
+and where are we getting at with quantum?
+
+00:15:08.740 --> 00:15:11.200
+Because my understanding is that right now we have quantum recoverability,
+
+00:15:11.200 --> 00:15:17.140
+with Tachyon 1.0, basically, we'll have post-quantum privacy,
+
+00:15:17.140 --> 00:15:20.080
+but then there's still post-quantum soundness.
+
+00:15:20.080 --> 00:15:20.800
+Is that correct?
+
+00:15:20.800 --> 00:15:24.800
+Yes, that's right. So we think of this in terms of layers.
+
+00:15:24.800 --> 00:15:30.296
+The most pressing need is post-quantum privacy, because all of the payments are ending
+
+00:15:30.296 --> 00:15:36.760
+up on chain forever. So we absolutely need to defend against that problem because the
+
+00:15:36.760 --> 00:15:39.640
+retroactive harvest-now-decrypt-later kind of attacks.
+
+00:15:39.640 --> 00:15:42.820
+So privacy is important. That's being addressed.
+
+00:15:42.820 --> 00:15:45.600
+And for that privacy, that's not retroactive, right?
+
+00:15:45.600 --> 00:15:49.380
+So you would need to move this new pool for that to start being the case.
+
+00:15:49.380 --> 00:15:50.240
+Right, exactly.
+
+00:15:50.240 --> 00:15:50.740
+Got it.
+
+00:15:50.740 --> 00:15:54.653
+To be totally clear, though, our current system does have very strong post-quantum privacy
+
+00:15:54.653 --> 00:15:59.920
+guarantees in some situations. So, for example, today in Zcash,
+
+00:15:59.920 --> 00:16:03.860
+the entire transaction graph is opaque, even to a quantum adversary.
+
+00:16:03.860 --> 00:16:05.760
+We're not worried about any problems with that.
+
+00:16:05.760 --> 00:16:10.972
+What we are worried about is decryption of the ciphertext by adversaries who have access
+
+00:16:10.972 --> 00:16:12.680
+to your address.
+
+00:16:12.680 --> 00:16:15.960
+Right, so if you publish your address online, you're probably at risk.
+
+00:16:15.960 --> 00:16:19.360
+Right, yeah. So if you keep your address to yourself and your counterparties,
+
+00:16:19.360 --> 00:16:22.207
+that's different. But yeah, if you publish your address online,
+
+00:16:22.207 --> 00:16:26.420
+then it has a key inside of it, and the quantum attacker is attacking that key.
+
+00:16:26.420 --> 00:16:31.043
+And so they're extracting from that key a viewing key, or effectively what they will
+
+00:16:31.043 --> 00:16:36.915
+end up being a spend authority key. And they're being able to see your transaction and
+
+00:16:36.915 --> 00:16:38.160
+stuff like that.
+
+00:16:38.160 --> 00:16:41.320
+So we have pretty good privacy guarantees right now.
+
+00:16:41.320 --> 00:16:47.760
+However, with total post-quantum privacy, using ML-KEMs and using your own kind of key
+
+00:16:47.760 --> 00:16:53.740
+schedule that you have between you and your counterparties, if you do that,
+
+00:16:53.740 --> 00:16:56.260
+it's totally private on-chain.
+
+00:16:56.260 --> 00:17:01.252
+The sort of medium-term challenge for the protocol is the concern about if quantum computers
+
+00:17:01.252 --> 00:17:05.308
+show up, or some other advance, like ECDLP breaks or something like that,
+
+00:17:05.308 --> 00:17:11.598
+how do we react to it? Well, in Bitcoin, for a lot of people who have Bitcoin funds,
+
+00:17:11.598 --> 00:17:16.500
+there's nothing they can do because their public keys are on the chain.
+
+00:17:16.500 --> 00:17:19.240
+So they'll have their funds stolen by a quantum attacker.
+
+00:17:19.240 --> 00:17:24.520
+In our system, we would like the ability to be able to switch it so that everyone has
+
+00:17:24.520 --> 00:17:29.185
+to pay the cost of using the expensive cryptography, but the quantum attackers can't
+
+00:17:29.185 --> 00:17:32.140
+retroactively claim to have owned the money.
+
+00:17:32.140 --> 00:17:34.880
+Which is something you can't do in Bitcoin entirely.
+
+00:17:34.880 --> 00:17:40.982
+The only way you can approximate it in Bitcoin is by essentially sending money to yourself
+
+00:17:40.982 --> 00:17:46.160
+in a fresh address, which basically hides your public key behind a hash.
+
+00:17:46.160 --> 00:17:50.258
+And then you hope that in the future they'll add some kind of mechanism to make it so
+
+00:17:50.258 --> 00:17:52.080
+you can spend your money safely that way.
+
+00:17:52.080 --> 00:17:57.120
+We have that built in now, in Zcash, which is effectively quantum recoverability.
+
+00:17:57.120 --> 00:18:01.660
+But is that just on the shielded pool, or is that also on the transparent side?
+
+00:18:01.660 --> 00:18:07.762
+Because a lot of the efforts, it seems, on the quantum part seem to be on the shielded
+
+00:18:07.762 --> 00:18:12.400
+pool side. But in the end, the majority of the supply is still in the transparent pool.
+
+00:18:12.400 --> 00:18:13.220
+How does that then work?
+
+00:18:13.220 --> 00:18:17.492
+So we can absolutely make all the transparent funds quantum recoverable,
+
+00:18:17.492 --> 00:18:23.317
+in a sense, because we can use a recovery protocol that, from your seed phrase,
+
+00:18:23.317 --> 00:18:27.320
+for example, you're able to demonstrate knowledge of the key.
+
+00:18:27.320 --> 00:18:31.975
+So even though a quantum attacker can get the key from your transparent addresses,
+
+00:18:31.975 --> 00:18:35.965
+leak the public key, one of your payments or something like that,
+
+00:18:35.965 --> 00:18:41.180
+they can't obtain your seed phrase. So it's quantum recoverable that way.
+
+00:18:41.180 --> 00:18:45.660
+So right now we have quantum recoverable transparent transactions.
+
+00:18:45.660 --> 00:18:52.590
+I think that we can absolutely deploy very soon post-quantum signing for making transactions
+
+00:18:52.590 --> 00:18:58.953
+resilient to quantum computers as well. So we're kind of discussing and debating exactly
+
+00:18:58.953 --> 00:19:04.840
+how that would work. But it's totally possible to add that to the protocol.
+
+00:19:04.840 --> 00:19:10.080
+For example, a different opcode or something like that for doing quantum-safe transactions.
+
+00:19:10.080 --> 00:19:15.792
+Then fair to say that with Tachyon, we're essentially setting all the foundations in
+
+00:19:15.792 --> 00:19:21.220
+place to give us the necessary time to be able to get to the right post-quantum cryptography.
+
+00:19:21.220 --> 00:19:24.240
+But if needed, we can always turn that switch on very, very fast.
+
+00:19:24.240 --> 00:19:29.284
+Yeah, so I guess it's a trade-off in terms of how do you want to get to the destination.
+
+00:19:29.284 --> 00:19:33.093
+So we know that quantum computers are going to show up eventually.
+
+00:19:33.093 --> 00:19:35.293
+There's some debate about how soon it is.
+
+00:19:35.293 --> 00:19:37.142
+Some people are really pessimistic, some people are...
+
+00:19:37.142 --> 00:19:39.920
+We also know that we need to scale the protocol.
+
+00:19:39.920 --> 00:19:46.048
+And so we can take steps now that basically make it impossible to scale a protocol,
+
+00:19:46.048 --> 00:19:48.995
+but absolutely we'll defend ourselves for quantum adversaries.
+
+00:19:48.995 --> 00:19:54.639
+That might be a bit premature and also kind of wasteful, especially since the cryptography
+
+00:19:54.639 --> 00:19:59.333
+is evolving so rapidly, in two ways. One, the cryptography is getting better,
+
+00:19:59.333 --> 00:20:03.949
+so we'll have better options later on as we get closer to Q-Day.
+
+00:20:03.949 --> 00:20:08.695
+And then two, a lot of the post-quantum schemes are getting broken too.
+
+00:20:08.695 --> 00:20:22.276
+So, this is according to our plans, we'll be in a better spot to react closer to when
+
+00:20:22.276 --> 00:20:25.867
+quantum computers are actually starting to really become a reality,
+
+00:20:25.867 --> 00:20:31.667
+versus people panicking. In the meantime, we absolutely know that we need to scale the protocol.
+
+00:20:31.667 --> 00:20:34.677
+And so we kind of are threading a needle here.
+
+00:20:34.677 --> 00:20:41.111
+We're saying, okay, let's enable the architecture to swap it for post-quantum cryptography
+
+00:20:41.111 --> 00:20:44.978
+while also making inroads in scalability at the same time.
+
+00:20:44.978 --> 00:20:48.989
+And knowing that when we do swap it for the post-quantum crypto,
+
+00:20:48.989 --> 00:20:53.748
+we're just dealing with hopefully constant factor losses and improvements or transaction
+
+00:20:53.748 --> 00:20:59.556
+TPS or whatever it is. Hopefully that's the trade-off.
+
+00:20:59.556 --> 00:21:03.630
+Right, because wouldn't a quantum attacker, let's say, for example,
+
+00:21:03.630 --> 00:21:07.807
+tomorrow a nation state gets a quantum computer, wouldn't they be incentivized to first
+
+00:21:07.807 --> 00:21:13.120
+keep it private for a little while, maybe a few months, hack into absolutely everything,
+
+00:21:13.120 --> 00:21:17.420
+and then only reveal it? I guess that's my current problem with quantum recoverability,
+
+00:21:17.420 --> 00:21:21.280
+is that it sort of gives you false sense of safety.
+
+00:21:21.280 --> 00:21:24.720
+Whereas, in fact, the attacker will probably first be discreet.
+
+00:21:24.720 --> 00:21:29.260
+It's definitely a game theoretic kind of thing, where you could have a debate with somebody
+
+00:21:29.260 --> 00:21:33.880
+about what an actor would really do. I'm not sure.
+
+00:21:33.880 --> 00:21:36.960
+A nation state is probably going to keep it to themselves.
+
+00:21:36.960 --> 00:21:37.460
+Yes.
+
+00:21:37.460 --> 00:21:40.360
+And they're not going to risk somebody else finding out that they have it.
+
+00:21:40.360 --> 00:21:40.860
+Right.
+
+00:21:40.860 --> 00:21:43.720
+They're going to use it against their adversaries.
+
+00:21:43.720 --> 00:21:44.320
+Right.
+
+00:21:44.320 --> 00:21:46.440
+They're probably not going to attack crypto.
+
+00:21:46.440 --> 00:21:51.840
+However, crypto is the biggest bounty on this kind of cryptography,
+
+00:21:51.840 --> 00:21:56.260
+second to anyone else's. So there's that question.
+
+00:21:56.260 --> 00:21:59.280
+However, it depends on how the nation state gets the quantum computer.
+
+00:21:59.280 --> 00:21:59.780
+Right.
+
+00:21:59.780 --> 00:22:10.809
+I mean, if it's a basic leap from existing technology, then they know other people are
+
+00:22:10.809 --> 00:22:14.374
+not far behind them, so they may act completely differently.
+
+00:22:14.374 --> 00:22:22.168
+I would assume that what will happen is that nation states will probably know that the
+
+00:22:22.168 --> 00:22:27.872
+problems that are currently in front of them, in order to actually construct their quantum
+
+00:22:27.872 --> 00:22:32.006
+computers that can actually do this, there's so many of the different problems,
+
+00:22:32.006 --> 00:22:35.902
+it's very likely that private labs are going to do it before them.
+
+00:22:35.902 --> 00:22:39.059
+Right, in my opinion. Other people are gonna debate that.
+
+00:22:39.059 --> 00:22:45.414
+Some people are way more optimistic, and they put too much hope in the competency of
+
+00:22:45.414 --> 00:22:50.707
+nation states than I do. I think it's much more likely that private labs will do it.
+
+00:22:50.707 --> 00:22:55.873
+And also it's a gradual thing, a little bit, at least in some...
+
+00:22:55.873 --> 00:23:00.012
+There's some interstitial period where it becomes obvious that we're pretty close,
+
+00:23:00.012 --> 00:23:05.009
+and then it spirals out of control, probably likely what's going to happen.
+
+00:23:05.009 --> 00:23:10.956
+And that is enough of a lead time that people will probably find out what's going on.
+
+00:23:10.956 --> 00:23:14.300
+Some researchers will figure it out and, yeah, we'll leak it.
+
+00:23:14.300 --> 00:23:17.388
+Yeah, yeah. So, but that's totally a hypothetical.
+
+00:23:17.388 --> 00:23:22.752
+I don't know. It could be the case that nation state will get a quantum computer,
+
+00:23:22.752 --> 00:23:25.992
+keep it to themselves, and it's the worst possible timeline.
+
+00:23:25.992 --> 00:23:29.561
+It's totally possible. I don't know. It doesn't seem realistic to me personally.
+
+00:23:29.561 --> 00:23:35.687
+And then I guess one last question. Is it fair to say that Zcash right now is the safest
+
+00:23:35.687 --> 00:23:39.598
+chain to hold your funds, in the context of quantum computers,
+
+00:23:39.598 --> 00:23:41.460
+AI, all these things?
+
+00:23:41.460 --> 00:23:47.660
+I think so. I think Zcash is, there's nowhere else I would want to park my money.
+
+00:23:47.660 --> 00:23:54.860
+It's the most private place to put your money, by far, in any cryptocurrency.
+
+00:23:54.860 --> 00:23:59.925
+The developers have signaled, and through their actions, and not just statements,
+
+00:23:59.925 --> 00:24:06.256
+but through actions, that they have the ability and the willingness to make changes in
+
+00:24:06.256 --> 00:24:11.321
+order to protect that money, to defend it against attacks, new attacks,
+
+00:24:11.321 --> 00:24:15.120
+to react to AI threats and everything else.
+
+00:24:15.120 --> 00:24:19.796
+We've been developing for years different defenses against quantum computers,
+
+00:24:19.796 --> 00:24:27.277
+baking that into the protocol long before it was popular or everyone was panicking over
+
+00:24:27.277 --> 00:24:32.209
+the quantum stuff. We were already kind of thinking about this,
+
+00:24:32.209 --> 00:24:35.420
+for example, quantum recoverability, that started two years ago.
+
+00:24:35.420 --> 00:24:40.242
+This is a long time before quantum computers, people were panicking about it and stuff.
+
+00:24:40.242 --> 00:24:46.045
+We were already building that kind of infrastructure for the problem more than two years ago.
+
+00:24:46.045 --> 00:24:51.821
+So I think we've demonstrated that we're more agile, we've demonstrated that we're more
+
+00:24:51.821 --> 00:24:59.419
+forward thinking, and that we're also very capable of responding quickly to issues,
+
+00:24:59.419 --> 00:25:02.384
+for example with Ironwind. So I would say yes.
+
+00:25:02.384 --> 00:25:07.051
+And then that's without even mentioning quantum recoverability,
+
+00:25:07.051 --> 00:25:09.894
+the fact that we are competent cryptographers.
+
+00:25:09.894 --> 00:25:14.994
+So it's not like we're talking about people who are just throwing LLMs at the problem.
+
+00:25:14.994 --> 00:25:19.464
+Of course, they'll be agile too, and so on.
+
+00:25:19.464 --> 00:25:22.328
+We actually have good cryptographers, world-class cryptographers,
+
+00:25:22.328 --> 00:25:28.482
+working on our project. So, yeah, it just, everything's going well for using Zcash as
+
+00:25:28.482 --> 00:25:32.840
+a store of value, I think, in this crazy future that we're dealing with.
+
+00:25:32.840 --> 00:25:35.402
+Yeah, that's cool. Thank you so much.
+
+00:25:35.402 --> 00:25:38.134
+It's great, thanks.

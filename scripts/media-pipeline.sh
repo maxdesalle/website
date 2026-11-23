@@ -47,7 +47,7 @@ die() {
 
 usage() {
   cat <<'EOF'
-Usage: media-pipeline.sh --url <URL> --slug <slug> --source <youtube|x> [options]
+Usage: media-pipeline.sh --url <URL|path> --slug <slug> --source <youtube|x|file> [options]
 
 Options:
   --transcribe                 Generate VTT, text, and site transcript files
@@ -125,8 +125,8 @@ done
 [[ -n "$URL" ]] || die "Missing required option: --url"
 [[ -n "$SLUG" ]] || die "Missing required option: --slug"
 [[ -n "$SOURCE" ]] || die "Missing required option: --source"
-[[ "$SOURCE" == "youtube" || "$SOURCE" == "x" ]] || \
-  die "--source must be one of: youtube, x"
+[[ "$SOURCE" == "youtube" || "$SOURCE" == "x" || "$SOURCE" == "file" ]] || \
+  die "--source must be one of: youtube, x, file"
 [[ "$SLUG" != */* && "$SLUG" != "." && "$SLUG" != ".." ]] || \
   die "--slug must be a single safe path component"
 [[ "$SLUG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || \
@@ -146,7 +146,7 @@ if [[ "$AUDIO" == true && "$KIND" != "podcast" ]]; then
   die "--audio is supported only with --kind podcast"
 fi
 
-require_command yt-dlp
+[[ "$SOURCE" == "file" ]] || require_command yt-dlp
 require_command ffmpeg
 require_command ffprobe
 [[ "$AUDIO" == false ]] || require_command jq
@@ -172,7 +172,11 @@ TRANSCRIPT_DIR="$WORKDIR/transcripts"
 ASSET_TRANSCRIPT_DIR="./assets/transcripts"
 mkdir -p "$WORKDIR"
 
-if [[ "$SOURCE" == "youtube" ]]; then
+# A local recording (--source file, --url <path>) is its own Stream master.
+if [[ "$SOURCE" == "file" ]]; then
+  [[ -s "$URL" ]] || die "--source file needs --url to name an existing file: $URL"
+  MASTER="$URL"
+elif [[ "$SOURCE" == "youtube" ]]; then
   MASTER="$WORKDIR/$SLUG.master.mkv"
 else
   MASTER="$WORKDIR/$SLUG.master.mp4"
@@ -224,6 +228,11 @@ prepare_1080() {
   if [[ "$SOURCE" == "youtube" ]]; then
     yt-dlp -f "bv*[ext=mp4][vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[ext=mp4]" \
       --merge-output-format mp4 -o "$VIDEO" "$URL"
+  elif [[ "$SOURCE" == "file" ]]; then
+    # Camera/editor exports run 10+ Mbps; the download copy matches YouTube's
+    # 1080p weight instead, on the hardware encoder.
+    ffmpeg -hide_banner -loglevel error -y -i "$MASTER" -vf "scale=-2:'min(1080,ih)'" \
+      -c:v h264_videotoolbox -b:v 3M -c:a aac -b:a 160k -movflags +faststart "$VIDEO"
   else
     cp -p "$MASTER" "$VIDEO"
   fi
@@ -247,7 +256,11 @@ prepare_audio() {
   log "[3/6] Encoding loudness-normalized 128 kbps MP3 with tags and chapters"
   local src="$WORKDIR/$SLUG.audio" info="$WORKDIR/$SLUG.audio.info.json"
   local meta="$WORKDIR/$SLUG.ffmeta" cover="$WORKDIR/cover.jpg" m
+  # A local file has no yt-dlp metadata: $info is written by hand in the same
+  # shape (title, upload_date, chapters[].start_time/end_time/title).
+  [[ "$SOURCE" == "file" ]] && src="$MASTER"
   [[ -s "$src" ]] || yt-dlp -f bestaudio --write-info-json -o "$src" "$URL"
+  [[ -s "$info" ]] || die "Missing $info (title, upload_date, chapters)"
   [[ -s "$cover" ]] || curl -fsSL -o "$cover" "${PODCAST_COVER_URL:-https://cdn.maxdesalle.com/podcast/cover.jpg}"
 
   m=$(ffmpeg -hide_banner -nostats -i "$src" \
@@ -500,7 +513,8 @@ cleanup_media() {
   fi
 
   log "[cleanup] Deleting uploaded local media for: $SLUG"
-  rm -f "$MASTER" "$VIDEO" "$MP3"
+  [[ "$SOURCE" == "file" ]] || rm -f "$MASTER"  # never the caller's own recording
+  rm -f "$VIDEO" "$MP3"
   while IFS= read -r -d '' wav; do
     rm -f "$wav"
   done < <(find "$WORKDIR" -type f -name '*.wav' -print0)

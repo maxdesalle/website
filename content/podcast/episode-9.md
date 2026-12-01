@@ -17,6 +17,7 @@ transcript_file: "transcripts/episode-9.md"
 guests:
   - { name: "Alex Shevchenko", x: "AlexAuroraDev" }
 youtube_url: "https://www.youtube.com/watch?v=E-sukaJL7xs"
+x_url: "https://x.com/maxdesalle/status/2127790330288185703"
 ---
 
 **Chapters**

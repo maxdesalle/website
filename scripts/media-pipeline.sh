@@ -172,10 +172,13 @@ TRANSCRIPT_DIR="$WORKDIR/transcripts"
 ASSET_TRANSCRIPT_DIR="./assets/transcripts"
 mkdir -p "$WORKDIR"
 
-# A local recording (--source file, --url <path>) is its own Stream master.
+# A local recording (--source file, --url <path>) is its own Stream master,
+# unless it passes Stream's 30 GB cap (a 4K export at 60+ Mbps does within the
+# hour): then download_master encodes a 20 Mbps master of the same frames.
 if [[ "$SOURCE" == "file" ]]; then
   [[ -s "$URL" ]] || die "--source file needs --url to name an existing file: $URL"
   MASTER="$URL"
+  (($(wc -c < "$URL") <= 30000000000)) || MASTER="$WORKDIR/$SLUG.master.mp4"
 elif [[ "$SOURCE" == "youtube" ]]; then
   MASTER="$WORKDIR/$SLUG.master.mkv"
 else
@@ -204,7 +207,11 @@ download_master() {
   fi
 
   log "[1/6] Downloading Stream master"
-  if [[ "$SOURCE" == "youtube" ]]; then
+  if [[ "$SOURCE" == "file" ]]; then
+    ffmpeg -hide_banner -loglevel error -y -i "$URL" -c:v h264_videotoolbox -b:v 20M \
+      -c:a copy -movflags +faststart "$MASTER.part.mp4"
+    mv "$MASTER.part.mp4" "$MASTER"
+  elif [[ "$SOURCE" == "youtube" ]]; then
     yt-dlp -f "bv*[height<=2160]+ba/b" --merge-output-format mkv \
       -o "$MASTER" "$URL"
   else
@@ -231,7 +238,7 @@ prepare_1080() {
   elif [[ "$SOURCE" == "file" ]]; then
     # Camera/editor exports run 10+ Mbps; the download copy matches YouTube's
     # 1080p weight instead, on the hardware encoder.
-    ffmpeg -hide_banner -loglevel error -y -i "$MASTER" -vf "scale=-2:'min(1080,ih)'" \
+    ffmpeg -hide_banner -loglevel error -y -i "$URL" -vf "scale=-2:'min(1080,ih)'" \
       -c:v h264_videotoolbox -b:v 3M -c:a aac -b:a 160k -movflags +faststart "$VIDEO"
   else
     cp -p "$MASTER" "$VIDEO"
@@ -258,7 +265,7 @@ prepare_audio() {
   local meta="$WORKDIR/$SLUG.ffmeta" cover="$WORKDIR/cover.jpg" m
   # A local file has no yt-dlp metadata: $info is written by hand in the same
   # shape (title, upload_date, chapters[].start_time/end_time/title).
-  [[ "$SOURCE" == "file" ]] && src="$MASTER"
+  [[ "$SOURCE" == "file" ]] && src="$URL"
   [[ -s "$src" ]] || yt-dlp -f bestaudio --write-info-json -o "$src" "$URL"
   [[ -s "$info" ]] || die "Missing $info (title, upload_date, chapters)"
   [[ -s "$cover" ]] || curl -fsSL -o "$cover" "${PODCAST_COVER_URL:-https://cdn.maxdesalle.com/podcast/cover.jpg}"
@@ -513,7 +520,7 @@ cleanup_media() {
   fi
 
   log "[cleanup] Deleting uploaded local media for: $SLUG"
-  [[ "$SOURCE" == "file" ]] || rm -f "$MASTER"  # never the caller's own recording
+  [[ "$MASTER" == "$URL" ]] || rm -f "$MASTER"  # never the caller's own recording
   rm -f "$VIDEO" "$MP3"
   while IFS= read -r -d '' wav; do
     rm -f "$wav"

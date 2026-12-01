@@ -1,0 +1,2254 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.850
+I actually became extremely anxious. Google has made an amazing business on ads.
+
+00:00:05.850 --> 00:00:10.805
+Google is the highest revenue business ever built in history,
+
+00:00:10.805 --> 00:00:16.596
+out of three words. Obviously they're gonna figure out how to monetize us even more than
+
+00:00:16.596 --> 00:00:17.132
+Google does.
+
+00:00:17.132 --> 00:00:22.253
+At some point in time, we would not be able to answer the question whether this thought
+
+00:00:22.253 --> 00:00:27.936
+is ours or it is coming from Anthropic or OpenAI or Google or Grok or whatever.
+
+00:00:27.936 --> 00:00:31.352
+I'm a little bit afraid of this future. I don't want this to happen.
+
+00:00:31.352 --> 00:00:34.219
+This is not something that ever had been translated publicly,
+
+00:00:34.219 --> 00:00:39.271
+and so this is probably the first podcast when people are hearing about this.
+
+00:00:39.271 --> 00:00:40.120
+Hey, Alex.
+
+00:00:40.120 --> 00:00:40.969
+Hey, Max.
+
+00:00:40.969 --> 00:00:43.516
+Yeah, it's good to be here.
+
+00:00:43.516 --> 00:00:47.191
+Let's talk about NEAR Intents. What is NEAR Intents?
+
+00:00:47.191 --> 00:00:50.628
+NEAR Intents is a protocol that we're building at NEAR.
+
+00:00:50.628 --> 00:00:56.580
+This is a solution on top of the NEAR blockchain, and this is a protocol that focuses
+
+00:00:56.580 --> 00:01:02.820
+on making sure that all of the available financial primitives are interoperable cross-chain.
+
+00:01:02.820 --> 00:01:10.300
+So, for example, the tokens are able to be swapped, the yield vaults or staking primitives
+
+00:01:10.300 --> 00:01:13.820
+are accessible to users of all of the chains, and so on.
+
+00:01:13.820 --> 00:01:20.055
+So is NEAR Intents from the NEAR team, or is this like a custom solution by sort of like
+
+00:01:20.055 --> 00:01:24.460
+a quote-unquote third party called NEAR Intents that's being built on the NEAR blockchain?
+
+00:01:24.460 --> 00:01:29.420
+We're a closed ecosystem. There are quite a lot of friends and family kind of there.
+
+00:01:29.420 --> 00:01:34.300
+But the original idea of NEAR Intents started inside of the project that I founded,
+
+00:01:34.300 --> 00:01:37.880
+which is called Aurora. That's an EVM solution on top of NEAR,
+
+00:01:37.880 --> 00:01:45.100
+and this is actually a full stack that allows you to easily launch your EVM-compatible chains.
+
+00:01:45.100 --> 00:01:50.460
+So something like, you hit a button and you have an L2 deployed.
+
+00:01:50.460 --> 00:01:55.420
+Now, we have been thinking at Aurora of what we can build next based on the set of technologies
+
+00:01:55.420 --> 00:01:57.900
+that are developed inside of NEAR Protocol.
+
+00:01:57.900 --> 00:02:01.000
+One of the core technologies there was chain signatures.
+
+00:02:01.000 --> 00:02:06.100
+This is a technology that allows NEAR smart contracts to have private keys.
+
+00:02:06.100 --> 00:02:10.920
+And we were thinking of what we can build and thought that it would be really nice to
+
+00:02:10.920 --> 00:02:12.380
+build a cross-chain DEX.
+
+00:02:12.380 --> 00:02:19.560
+When I was discussing this with Ilia, the founder of NEAR, or co-founder and the CEO
+
+00:02:19.560 --> 00:02:24.796
+of NEAR Foundation, I was checking with him, okay, how can we bring this to market?
+
+00:02:24.796 --> 00:02:29.882
+I was asking for his opinion. And from that discussion, we devised that it makes sense
+
+00:02:29.882 --> 00:02:36.585
+to bring it under the NEAR brand and have it as a separate product that is built on top
+
+00:02:36.585 --> 00:02:43.420
+of NEAR, however carrying the NEAR brand, because we thought that this can help bootstrap
+
+00:02:43.420 --> 00:02:47.548
+it, give an additional punch of legitimacy of the brand.
+
+00:02:47.548 --> 00:02:52.792
+The whole idea for this project was to be very, very much aligned with NEAR Protocol.
+
+00:02:52.792 --> 00:02:56.502
+This is a dApp that is built on top of NEAR.
+
+00:02:56.502 --> 00:03:03.587
+It is not a part of the protocol. However, all of the revenues from the protocol are
+
+00:03:03.587 --> 00:03:12.523
+used to buy back NEAR tokens, so we are a very aligned piece of the ecosystem with the
+
+00:03:12.523 --> 00:03:16.036
+NEAR token and with the whole goals of NEAR.
+
+00:03:16.036 --> 00:03:22.609
+Why had this not been done before? It strikes me as something very obvious to build,
+
+00:03:22.609 --> 00:03:28.553
+cross-chain DEXs. I know a few other solutions, but they didn't really seem to have gotten
+
+00:03:28.553 --> 00:03:33.477
+much traction. Why did you guys make it, and why didn't someone else make it before?
+
+00:03:33.477 --> 00:03:39.720
+Yeah, there were quite a lot of projects who were building, already two years ago,
+
+00:03:39.720 --> 00:03:44.080
+cross-chain indexes and protocols with pretty similar ideas.
+
+00:03:44.080 --> 00:03:50.123
+The evolution of technological pieces inside of NEAR: back in 2024,
+
+00:03:50.123 --> 00:03:55.674
+we had this concept of account abstraction in Ethereum, and we thought,
+
+00:03:55.674 --> 00:04:00.220
+why do you want to abstract accounts while you can abstract also the chains?
+
+00:04:00.220 --> 00:04:08.180
+Users now are cluttered with these unnecessary, low-level things that they need to think of.
+
+00:04:08.180 --> 00:04:12.860
+Like, okay, I have my Bitcoin, why do I need to think about the fact that this Bitcoin
+
+00:04:12.860 --> 00:04:20.845
+is on the Bitcoin chain? Or I have my USDC, and there are plenty of chains where USDC exists.
+
+00:04:20.845 --> 00:04:25.618
+Binance somehow figured out to show to you that you just have USDC,
+
+00:04:25.618 --> 00:04:29.425
+without pushing to your brain on which chain it is.
+
+00:04:29.425 --> 00:04:32.461
+So we were just thinking that we can do this stuff.
+
+00:04:32.461 --> 00:04:39.001
+The technology that was designed there, the idea is to allow smart contracts to have
+
+00:04:39.001 --> 00:04:45.961
+private keys. The way it works is that, as a part of the NEAR Protocol,
+
+00:04:45.961 --> 00:04:52.104
+we have the multi-party computation, or MPC, network, which is run by a subset of the
+
+00:04:52.104 --> 00:04:55.720
+validators of NEAR. These validators are having the shared secrets,
+
+00:04:55.720 --> 00:05:02.548
+so none of them single-handedly has access to the secret, but altogether,
+
+00:05:02.548 --> 00:05:07.784
+while they're running the consensus, if they agree to sign something,
+
+00:05:07.784 --> 00:05:13.820
+then they're doing this signing. And in order to access this signing capability,
+
+00:05:13.820 --> 00:05:21.400
+smart contracts and user accounts on NEAR need to call a specific signer smart contract,
+
+00:05:21.400 --> 00:05:24.280
+and then everything is going to be good.
+
+00:05:24.280 --> 00:05:29.802
+So we thought, okay, there is an interesting piece of technology that is out there,
+
+00:05:29.802 --> 00:05:37.520
+so what can we build with it? What if NEAR smart contracts are able to have a Bitcoin key?
+
+00:05:37.520 --> 00:05:41.964
+Then it means that they can hold and be in custody of bitcoins,
+
+00:05:41.964 --> 00:05:46.303
+and then they can send these bitcoins to somebody.
+
+00:05:46.303 --> 00:05:52.911
+The same as for ZEC, for example, and other assets.
+
+00:05:52.911 --> 00:05:54.482
+That's pretty interesting.
+
+00:05:54.482 --> 00:06:03.107
+We have been showing this functionality very early on, in the proof-of-concept versions
+
+00:06:03.107 --> 00:06:09.763
+of chain signatures, to very respectable brands or projects in the crypto industry.
+
+00:06:09.763 --> 00:06:16.044
+We were saying, hey, look, your multisig solution can now be cross-chain,
+
+00:06:16.044 --> 00:06:19.920
+or maybe your vaults can be cross-chain.
+
+00:06:19.920 --> 00:06:23.478
+And everybody was nodding and saying, yeah, yeah, yeah, kind of cool,
+
+00:06:23.478 --> 00:06:29.062
+but nothing was happening. So we said, okay, let's build the simplest thing that we can
+
+00:06:29.062 --> 00:06:32.219
+do with this, and let's build a swapping protocol.
+
+00:06:32.219 --> 00:06:36.640
+It took us quite a lot of time to actually devise a good architecture there.
+
+00:06:36.640 --> 00:06:44.220
+There were multiple iterations on it, and then back in November 2024 we brought it to market.
+
+00:06:44.220 --> 00:06:50.412
+We got some feedback from the partners on how to properly wrap it into a very usable
+
+00:06:50.412 --> 00:06:57.409
+product for the B2B integrations, and already in the beginning of 2025 we got a pretty
+
+00:06:57.409 --> 00:07:01.618
+good product, a very simple one, and it started to grow from there.
+
+00:07:01.618 --> 00:07:04.640
+What's the flow of a transaction like? What's the life cycle?
+
+00:07:04.640 --> 00:07:12.744
+So let's say I'm swapping USDC for Zcash, from, let's say, I don't know,
+
+00:07:12.744 --> 00:07:17.433
+the Ethereum chain, Ethereum mainnet, to the Zcash chain.
+
+00:07:17.433 --> 00:07:21.874
+Where does my money go? What are all the hoops it goes through?
+
+00:07:21.874 --> 00:07:27.957
+Intents smart contracts are located on the NEAR blockchain, and this is a core thing
+
+00:07:27.957 --> 00:07:32.022
+for all of the flow. We have two sorts of smart contracts.
+
+00:07:32.022 --> 00:07:34.580
+There is one smart contract that settles the trade.
+
+00:07:34.580 --> 00:07:38.466
+You can think of it as the back end of a centralized exchange.
+
+00:07:38.466 --> 00:07:44.166
+It is a ledger where it is written who owns what, and this ledger also clears up the trades.
+
+00:07:44.166 --> 00:07:49.285
+And then there is a second part of the infrastructure that we call Omni infrastructure,
+
+00:07:49.285 --> 00:07:55.313
+and this is some kind of bridges that enable deposits and withdrawals.
+
+00:07:55.313 --> 00:08:07.122
+So how the flow of USDC into ZEC works: the user is depositing his USDC into the bridging
+
+00:08:07.122 --> 00:08:16.040
+infrastructure, Omni infrastructure. He deposits it into a one-time-use address.
+
+00:08:16.040 --> 00:08:23.861
+So this is just a normal transfer. The user doesn't need to sign and do the blind signing
+
+00:08:23.861 --> 00:08:28.716
+of complicated transactions, complicated smart contract calls that are pretty unsafe.
+
+00:08:28.716 --> 00:08:34.202
+That was a deliberate architectural decision, so that users are not risking anything
+
+00:08:34.202 --> 00:08:38.220
+other than the amount of tokens that they are transferring.
+
+00:08:38.220 --> 00:08:43.080
+The infrastructure scoops it into a smart contract that is a treasury smart contract.
+
+00:08:43.080 --> 00:08:48.511
+The information of the deposit is relayed to NEAR Protocol.
+
+00:08:48.511 --> 00:08:55.450
+So this MPC network actually does a little bit more than just sign the messages.
+
+00:08:55.450 --> 00:09:03.993
+It also observes the respective chains, and it is able to get an agreement about whether
+
+00:09:03.993 --> 00:09:08.656
+some events occurred, for example, whether this deposit occurred.
+
+00:09:08.656 --> 00:09:16.909
+And then the proof of this deposit is sent towards the Omni smart contract on the NEAR
+
+00:09:16.909 --> 00:09:26.771
+blockchain, which accepts the proof, checks it, and then mints the IOU token on the NEAR blockchain.
+
+00:09:26.771 --> 00:09:32.665
+This is a token, the kind of USDC, Ethereum version of USDC on NEAR.
+
+00:09:32.665 --> 00:09:39.960
+What this token means is that the owner of this token is able to redeem this token one-to-one
+
+00:09:39.960 --> 00:09:42.460
+into the USDC on Ethereum.
+
+00:09:42.460 --> 00:09:50.209
+After the deposit, a user has USDC on NEAR, and it is deposited inside of the intents
+
+00:09:50.209 --> 00:09:56.401
+smart contract, the ledger smart contract, and the user does have an entry in this ledger
+
+00:09:56.401 --> 00:09:59.922
+that he owns it. He does a request towards the matching engine,
+
+00:09:59.922 --> 00:10:05.787
+or as we call it, the solver bus, to find the counterparty to trade.
+
+00:10:05.787 --> 00:10:10.935
+This system is a back end and convenience system that just finds the counterparty to trade.
+
+00:10:10.935 --> 00:10:14.686
+However, the user is capable of finding his own counterparty,
+
+00:10:14.686 --> 00:10:19.016
+so peer-to-peer trading is fully possible in this system.
+
+00:10:19.016 --> 00:10:25.269
+Once there is a counterparty to trade, the user signs the authorization to perform a trade.
+
+00:10:25.269 --> 00:10:32.126
+This authorization is very simple. It is like, I'm agreeing to minus one USDC plus a
+
+00:10:32.126 --> 00:10:36.847
+little bit of ZEC, and the counterparty needs to sign the same thing.
+
+00:10:36.847 --> 00:10:40.020
+In these authorizations there are a little bit of additional parameters,
+
+00:10:40.020 --> 00:10:43.116
+like deadlines, a little bit of slippage, commissions included,
+
+00:10:43.116 --> 00:10:49.193
+and all of this stuff. But in fact, what the user signs is not a transaction,
+
+00:10:49.193 --> 00:10:54.820
+it is just a message, and on many chains there are standards for this.
+
+00:10:54.820 --> 00:11:01.509
+So the intents smart contract, after this, is taking all of the messages that constitute
+
+00:11:01.509 --> 00:11:10.369
+the trade, the messages signed by users and the market makers or other active market
+
+00:11:10.369 --> 00:11:15.648
+participants, and these messages are sent in a transaction by the back-end code,
+
+00:11:15.648 --> 00:11:19.185
+or anyone is able to send this, just to settle.
+
+00:11:19.185 --> 00:11:22.393
+What the smart contract does is very simple.
+
+00:11:22.393 --> 00:11:27.772
+It checks that all of the messages have valid signatures.
+
+00:11:27.772 --> 00:11:30.691
+It checks that everybody has enough money to spend.
+
+00:11:30.691 --> 00:11:35.974
+It checks that there are no new tokens that are burned or created within this transaction.
+
+00:11:35.974 --> 00:11:41.434
+It checks the deadlines and maybe some additional slippage and all of this stuff.
+
+00:11:41.434 --> 00:11:46.360
+If everything is correct, then it reduces the number of USDC the user has,
+
+00:11:46.360 --> 00:11:49.440
+adds it on the market maker side, and does the opposite.
+
+00:11:49.440 --> 00:11:53.375
+After this, inside of the protocol, the user now has a little bit of ZEC,
+
+00:11:53.375 --> 00:11:57.371
+and he needs to go all the way back through the Omni infrastructure.
+
+00:11:57.371 --> 00:12:02.240
+So he sends the ZEC to the smart contracts of the Omni infrastructure,
+
+00:12:02.240 --> 00:12:10.560
+they understand that a user wants to exit, and they send a message to the chain signatures
+
+00:12:10.560 --> 00:12:13.360
+to release assets on the Zcash side.
+
+00:12:13.360 --> 00:12:18.584
+How does the link work between Zcash and NEAR, or Ethereum and NEAR?
+
+00:12:18.584 --> 00:12:22.819
+How do these chains then communicate during that process?
+
+00:12:22.819 --> 00:12:25.732
+Two parts, right, the deposits and withdrawals.
+
+00:12:25.732 --> 00:12:32.631
+On the withdrawal, the system is very simple, because we are using chain signatures.
+
+00:12:32.631 --> 00:12:39.760
+NEAR-side smart contracts have the secret inside of the chain signatures MPC.
+
+00:12:39.760 --> 00:12:43.980
+So they have the ability to control, for example, a Zcash wallet directly.
+
+00:12:43.980 --> 00:12:49.068
+Exactly, yeah. So when they want to release ZEC, they're just sending a message to the
+
+00:12:49.068 --> 00:12:51.920
+MPC and saying, hey, release this amount of ZEC.
+
+00:12:51.920 --> 00:13:00.076
+A more tricky thing to control is how to get a proof of a deposit to mint a corresponding
+
+00:13:00.076 --> 00:13:04.140
+token on the NEAR side during the deposit phase.
+
+00:13:04.140 --> 00:13:09.640
+That is exactly the reason why the Omni infrastructure is called Omni,
+
+00:13:09.640 --> 00:13:12.540
+because there are multiple ways to implement this.
+
+00:13:12.540 --> 00:13:18.962
+For some of the chains, we're doing the things that are very complicated,
+
+00:13:18.962 --> 00:13:27.480
+but they are the most secure things. It is very hard to send a message from Bitcoin to NEAR.
+
+00:13:27.480 --> 00:13:33.843
+However, what is simple to do is to have a Bitcoin light client as a smart contract on
+
+00:13:33.843 --> 00:13:41.318
+NEAR, which can get the updates of the Bitcoin blockchain, the headers of the Bitcoin blocks.
+
+00:13:41.318 --> 00:13:47.510
+It is able to validate that everything is according to the consensus and protocol,
+
+00:13:47.510 --> 00:13:52.989
+the Bitcoin protocol, which is great. And then we are able to check the inclusion of
+
+00:13:52.989 --> 00:13:59.420
+a particular transaction into this thing.
+
+00:13:59.420 --> 00:14:05.170
+This is the cleanest way to create a bridge between two chains.
+
+00:14:05.170 --> 00:14:11.380
+We created a very similar bridge back in 2021 with NEAR that is called Rainbow Bridge,
+
+00:14:11.380 --> 00:14:16.264
+an amazing technology by an amazing team, amazing cryptographers and great engineers,
+
+00:14:16.264 --> 00:14:19.620
+many of whom are actually working right now.
+
+00:14:19.620 --> 00:14:28.473
+We are using some existing bridges, existing providers that are relaying the generic messages.
+
+00:14:28.473 --> 00:14:36.600
+These are called generic bridges. In many cases, as I was describing in the beginning,
+
+00:14:36.600 --> 00:14:44.400
+we are allowing the MPC nodes to actually monitor the chains,
+
+00:14:44.400 --> 00:14:51.020
+observe the transactions and attest to the fact that the particular deposit is happening.
+
+00:14:51.020 --> 00:14:54.120
+And then within the MPC infrastructure, they're doing this.
+
+00:14:54.120 --> 00:15:00.197
+Obviously, the most important question here is to make sure that these nodes are looking
+
+00:15:00.197 --> 00:15:04.740
+at different sources of data around the chains.
+
+00:15:04.740 --> 00:15:09.020
+They're using different RPC providers, some of them are running full nodes,
+
+00:15:09.020 --> 00:15:14.400
+and stuff like that. So this is another set of things to be worried about.
+
+00:15:14.400 --> 00:15:20.471
+These are very important because, unfortunately, not all of the chains are the same,
+
+00:15:20.471 --> 00:15:27.520
+and they are all unique. On several chains you are actually not able to create light clients.
+
+00:15:27.520 --> 00:15:35.580
+Other chains are, by their nature, just one server, like L2 rollups on top of Ethereum.
+
+00:15:35.580 --> 00:15:40.900
+And the finality time there is like one week, because they are optimistic,
+
+00:15:40.900 --> 00:15:42.240
+right?
+
+00:15:42.240 --> 00:15:44.144
+But nobody is going to wait for one week.
+
+00:15:44.144 --> 00:15:47.560
+There are the questions around the finality of the blocks and things like that.
+
+00:15:47.560 --> 00:15:52.940
+There can be attacks from quite a lot of complicated pieces in this Omni infrastructure.
+
+00:15:52.940 --> 00:16:00.160
+The most important thing is that this bridging generalizes and simplifies all of the
+
+00:16:00.160 --> 00:16:09.440
+trading that is happening afterwards, which is just changing the coins between different participants.
+
+00:16:09.440 --> 00:16:14.700
+That's the same thing that happens with centralized exchanges.
+
+00:16:14.700 --> 00:16:19.548
+There is a very complicated infrastructure that supports deposits and withdrawals on
+
+00:16:19.548 --> 00:16:26.940
+the centralized exchanges, and then after that there is a back-end ledger of who owns what.
+
+00:16:26.940 --> 00:16:32.250
+Now, what we did, we rebuilt this infrastructure the same way,
+
+00:16:32.250 --> 00:16:38.140
+with the deposits and withdrawals inside of the NEAR blockchain.
+
+00:16:38.140 --> 00:16:45.840
+And instead of using the back-end database to mark the swaps,
+
+00:16:45.840 --> 00:16:53.460
+we are using a decentralized protocol in the form of a smart contract that settles these trades.
+
+00:16:53.460 --> 00:16:59.500
+This is what makes this protocol decentralized and non-custodial.
+
+00:16:59.500 --> 00:17:04.200
+Where does the MPC committee come in, and who is on that committee?
+
+00:17:04.200 --> 00:17:10.940
+Yeah, there are approximately 20 different participants, pretty well known.
+
+00:17:10.940 --> 00:17:13.560
+It's better to check on the near.org website.
+
+00:17:13.560 --> 00:17:18.440
+I'm not quite sure who they are. I know several of them.
+
+00:17:18.440 --> 00:17:21.620
+I think that Aurora is one of the participants there.
+
+00:17:21.620 --> 00:17:29.090
+There is another one, which is a big infrastructure provider from Switzerland that is
+
+00:17:29.090 --> 00:17:32.130
+called LugaNodes, and there are a bunch of others.
+
+00:17:32.130 --> 00:17:35.625
+There are like 20 different participants there.
+
+00:17:35.625 --> 00:17:42.511
+Hopefully at some point in time, once the MPC algorithms are scalable and efficient enough,
+
+00:17:42.511 --> 00:17:48.051
+we can just make every single NEAR node a participant in MPC.
+
+00:17:48.051 --> 00:17:55.484
+The part of the NEAR Protocol team who are taking care of the chain signatures are operating
+
+00:17:55.484 --> 00:18:02.387
+on the bleeding edge of the research in the MPC algorithms, which is especially important
+
+00:18:02.387 --> 00:18:07.705
+not only for the existing cryptography that MPC is working on,
+
+00:18:07.705 --> 00:18:16.096
+which is the elliptic curve cryptography, but it is also important for our roadmap of
+
+00:18:16.096 --> 00:18:21.447
+upgrading NEAR towards quantum resistance in the future.
+
+00:18:21.447 --> 00:18:28.560
+Something I think you guys released recently is Confidential Intents.
+
+00:18:28.560 --> 00:18:30.204
+How does that work?
+
+00:18:30.204 --> 00:18:35.138
+We launched an additional shard on NEAR, which is a private shard.
+
+00:18:35.138 --> 00:18:41.940
+Now, NEAR is a sharded blockchain, and this means that it is able to scale up and down
+
+00:18:41.940 --> 00:18:56.215
+with demand. In the recent release in summer 2026, the final important piece that went
+
+00:18:56.215 --> 00:19:05.627
+into production was this dynamic resharding technology, and now the protocol is fully
+
+00:19:05.627 --> 00:19:12.740
+autonomously analyzing the load, and it is able to automatically,
+
+00:19:12.740 --> 00:19:18.540
+dynamically reshard itself, or increase the number of shards or decrease.
+
+00:19:18.540 --> 00:19:22.780
+The private shard is a NEAR Protocol runtime.
+
+00:19:22.780 --> 00:19:26.980
+You can think of it as an additional NEAR Protocol node, and it is run,
+
+00:19:26.980 --> 00:19:30.200
+again, by a subset of validators of NEAR Protocol.
+
+00:19:30.200 --> 00:19:32.860
+At the moment, these validators are chosen.
+
+00:19:32.860 --> 00:19:38.418
+I'm not quite sure whether they are absolutely the same set as the MPC nodes,
+
+00:19:38.418 --> 00:19:43.215
+but I'm pretty sure that there is a pretty big intersection between these validators.
+
+00:19:43.215 --> 00:19:48.234
+These validators are running these nodes inside of the TEE, so they are unable to see
+
+00:19:48.234 --> 00:19:55.869
+what is happening inside, but this is an ordinary NEAR Protocol runtime.
+
+00:19:55.869 --> 00:20:02.447
+The RPC of this is available to the back-end system that we have,
+
+00:20:02.447 --> 00:20:07.305
+which is the matching engine, or solver bus.
+
+00:20:07.305 --> 00:20:13.881
+The solver bus is able to throw settlement transactions into the NEAR Intents smart contracts
+
+00:20:13.881 --> 00:20:16.271
+that are deployed into this private shard.
+
+00:20:16.271 --> 00:20:18.622
+The same smart contracts are deployed there.
+
+00:20:18.622 --> 00:20:23.576
+But now what we're getting is that when the settlement is happening inside of the private
+
+00:20:23.576 --> 00:20:29.257
+shard, no third party is able to see what is happening there,
+
+00:20:29.257 --> 00:20:33.556
+or ordinary people are not able to. That's great, because then it means that the trades
+
+00:20:33.556 --> 00:20:38.877
+of people who are using Confidential Intents are not visible to other people.
+
+00:20:38.877 --> 00:20:42.175
+Obviously, the important thing that we needed to figure out,
+
+00:20:42.175 --> 00:20:46.289
+and this was the task for the Omni infrastructure, is that we need to make sure that
+
+00:20:46.289 --> 00:20:51.160
+you're able to move assets between the NEAR public runtime and the private shard,
+
+00:20:51.160 --> 00:20:55.956
+and there is a special version of the Omni bridge that is working there.
+
+00:20:55.956 --> 00:21:00.908
+Is Confidential Intents fully private, and I guess comparable to Zcash,
+
+00:21:00.908 --> 00:21:06.813
+for example? Or is it more of quote-unquote web2 privacy, where,
+
+00:21:06.813 --> 00:21:13.859
+you know, some admin, for example maybe the validator set, has the ability when necessary
+
+00:21:13.859 --> 00:21:21.200
+to have a viewing key essentially and have a view into those transactions,
+
+00:21:21.200 --> 00:21:26.039
+maybe for compliance reasons, maybe if there is a crime happening?
+
+00:21:26.039 --> 00:21:27.900
+How does that look?
+
+00:21:27.900 --> 00:21:32.785
+The way we are thinking about this is, when people are talking about privacy,
+
+00:21:32.785 --> 00:21:39.214
+there are very different versions of privacy, very different hypotheses around what the
+
+00:21:39.214 --> 00:21:43.436
+threat model is. With Zcash's approach, they're building the solution for a very hostile
+
+00:21:43.436 --> 00:21:47.949
+environment, where a state-level actor is trying to attack and trying to understand how
+
+00:21:47.949 --> 00:21:53.221
+many tokens you hold. This is the end-to-end encrypted cryptocurrency that is working
+
+00:21:53.221 --> 00:22:00.719
+on top of the ZK schemes. This approach is great if you would like to protect against this.
+
+00:22:00.719 --> 00:22:08.405
+The con of this approach is that it is very hard to evolve fast.
+
+00:22:08.405 --> 00:22:16.405
+So with the evolution of Zcash, for example, if we would like to add smart contract capabilities,
+
+00:22:16.405 --> 00:22:22.840
+if we would like to add additional tokens, if we would like to add more and more of the
+
+00:22:22.840 --> 00:22:28.369
+stuff, it's pretty hard to get all of these schemes introduced there.
+
+00:22:28.369 --> 00:22:34.808
+Now, we knew that we need to build a solution for swaps and then other financial primitives.
+
+00:22:34.808 --> 00:22:39.780
+So we probably would add at some point in time lending protocols there,
+
+00:22:39.780 --> 00:22:43.967
+and maybe some additional vaults-type solutions, and so on.
+
+00:22:43.967 --> 00:22:50.366
+Who knows, maybe we are actually going to put an Aurora EVM smart contract inside of
+
+00:22:50.366 --> 00:22:57.992
+the shard. Who knows. All of this functionality requires, first of all,
+
+00:22:57.992 --> 00:23:02.831
+very quick and rapid development, and we need to give people privacy,
+
+00:23:02.831 --> 00:23:10.255
+and maybe it's okay not to have this kind of protection against a state kind of actor.
+
+00:23:10.255 --> 00:23:16.613
+Our approach is that this setup is good enough for everyday use.
+
+00:23:16.613 --> 00:23:23.756
+I would say that it is better than web2 privacy, because with web2 privacy your data
+
+00:23:23.756 --> 00:23:30.284
+is in plain text on your bank's server. In our case, your data is inside of the trusted
+
+00:23:30.284 --> 00:23:37.540
+execution environment, so your data is encrypted and the operators are not able to see
+
+00:23:37.540 --> 00:23:39.027
+what is there.
+
+00:23:39.027 --> 00:23:51.251
+This also means that within this setup we are able to issue viewing keys.
+
+00:23:51.251 --> 00:23:57.053
+There are two main use cases for this. The first one is that a user himself can issue
+
+00:23:57.053 --> 00:24:04.413
+the viewing key to a third party, for example for auditing of the actions.
+
+00:24:04.413 --> 00:24:11.580
+This is pretty normal. Banks, at this moment in time, are asking for source of funds,
+
+00:24:11.580 --> 00:24:18.257
+things like that, or maybe your accountants are asking you to provide all the information
+
+00:24:18.257 --> 00:24:24.040
+about your transactions. Now the user is able to simply do this with this viewing key,
+
+00:24:24.040 --> 00:24:27.680
+which is going to cover a particular set of the transactions.
+
+00:24:27.680 --> 00:24:31.385
+This is very convenient for accounting and compliance questions.
+
+00:24:31.385 --> 00:24:39.690
+Now, there can be also the other use case, and this use case is protection against money
+
+00:24:39.690 --> 00:24:44.310
+laundering and terrorism financing. Bad actors can try to use the protocol.
+
+00:24:44.310 --> 00:24:49.386
+I do believe that the protocol is determined by the boundaries that it sets.
+
+00:24:49.386 --> 00:24:54.496
+We would like to protect the legitimate users that are out there.
+
+00:24:54.496 --> 00:25:01.909
+We don't want the money that is used for laundering to be mixed up with legitimate users,
+
+00:25:01.909 --> 00:25:07.437
+because then these users are going to have all sorts of problems when they're next time
+
+00:25:07.437 --> 00:25:11.696
+going to deposit this money into the centralized exchanges or other centralized.
+
+00:25:11.696 --> 00:25:14.144
+Yeah, they will have tainted assets.
+
+00:25:14.144 --> 00:25:18.037
+Exactly. They will need to explain where they got this money,
+
+00:25:18.037 --> 00:25:21.713
+and they don't even know that there is a third party who was laundering money and things
+
+00:25:21.713 --> 00:25:25.926
+like that. So in the era of crypto hacks, people are coming and laundering the money,
+
+00:25:25.926 --> 00:25:32.214
+and in case everything is completely enclosed, they're going to use the service to just
+
+00:25:32.214 --> 00:25:34.716
+hide where this money went. This is not good.
+
+00:25:34.716 --> 00:25:38.867
+I don't want to build a system that helps and protects the thieves.
+
+00:25:38.867 --> 00:25:42.078
+In the future, we are going to build the system.
+
+00:25:42.078 --> 00:25:46.800
+We think that we have a design of a good system.
+
+00:25:46.800 --> 00:25:54.564
+How would a user be able to track whether viewing keys are issued to his account?
+
+00:25:54.564 --> 00:26:02.496
+The way it is going to work is that the compliance council will be required to post,
+
+00:26:02.496 --> 00:26:12.080
+and there would be no other way to issue viewing keys other than to post a hash of the
+
+00:26:12.080 --> 00:26:17.075
+inquiry on chain, and only then is the viewing key issued.
+
+00:26:17.075 --> 00:26:22.880
+And then later on, once the investigation is completed, the actual information about
+
+00:26:22.880 --> 00:26:27.680
+the investigation is released in the open.
+
+00:26:27.680 --> 00:26:28.180
+Right.
+
+00:26:28.180 --> 00:26:32.591
+So at any point in time, people are going to see the following information on chain:
+
+00:26:32.591 --> 00:26:38.206
+that there are, I don't know, a thousand viewing keys that are issued,
+
+00:26:38.206 --> 00:26:44.268
+800 of them already opened up, these cases involve these particular accounts,
+
+00:26:44.268 --> 00:26:50.848
+and 200 are still closed. So they don't know whether it is the user who is investigated
+
+00:26:50.848 --> 00:26:56.868
+or it is somebody else. The reason why there is a two-stage process here is that in almost
+
+00:26:56.868 --> 00:27:05.882
+all of the jurisdictions there is a law about not tipping off the criminals during the investigations.
+
+00:27:05.882 --> 00:27:12.008
+If everything is publicly released, this leads to criminal liabilities.
+
+00:27:12.008 --> 00:27:17.015
+So this protects the DAO members, the compliance council members,
+
+00:27:17.015 --> 00:27:21.155
+and this also plays on the side of the users.
+
+00:27:21.155 --> 00:27:26.780
+From my point of view, using the trusted execution environment,
+
+00:27:26.780 --> 00:27:33.474
+transitioning towards the reveal scheme around the compliance procedures,
+
+00:27:33.474 --> 00:27:43.180
+and also the viewing keys in this form, this is the best possible solution to have a
+
+00:27:43.180 --> 00:27:48.500
+compliant decentralized platform that actually protects the users from the criminals
+
+00:27:48.500 --> 00:27:54.676
+and sends a very strict message to the criminals that NEAR Intents is not for launderers.
+
+00:27:54.676 --> 00:27:59.630
+Everything that I have been talking about, these systems are in different stages of readiness.
+
+00:27:59.630 --> 00:28:05.470
+For example, the public reveal of the viewing keys around the compliance cases is not
+
+00:28:05.470 --> 00:28:11.179
+yet ready, but we are working on this and we're going to update everybody on the readiness
+
+00:28:11.179 --> 00:28:11.976
+of these systems.
+
+00:28:11.976 --> 00:28:19.800
+How do you prevent criminals from actually accessing NEAR Intents and swapping liquidity?
+
+00:28:19.800 --> 00:28:22.880
+My understanding is that you guys built a system called Shield.
+
+00:28:22.880 --> 00:28:26.013
+How does it all work, and what is it?
+
+00:28:26.013 --> 00:28:31.488
+Yeah, that's a great question. All of this low-level stuff, working with smart contracts,
+
+00:28:31.488 --> 00:28:38.188
+is a pretty complicated thing, and we understood from the very beginning that it's going
+
+00:28:38.188 --> 00:28:46.600
+to be very, very hard to force B2B partners to integrate and think about how to call
+
+00:28:46.600 --> 00:28:52.440
+the smart contracts of the protocol. And we thought, what can we do about it?
+
+00:28:52.440 --> 00:28:57.467
+Because we know how to call smart contracts, we know how to do the retries and all of
+
+00:28:57.467 --> 00:29:03.380
+the stuff, but how can we wrap it? How can we elevate these low-level primitives towards
+
+00:29:03.380 --> 00:29:08.220
+a higher-level interface, like a very simple product?
+
+00:29:08.220 --> 00:29:14.420
+That's why we've developed a thing that is called the One Click Swap API.
+
+00:29:14.420 --> 00:29:19.489
+It is a back-end service that knows how to work with smart contracts.
+
+00:29:19.489 --> 00:29:27.307
+It has an API that is available to the world, into which people are able to submit their
+
+00:29:27.307 --> 00:29:31.589
+requests for quotes, and then the service is able to answer,
+
+00:29:31.589 --> 00:29:34.486
+yeah, okay, please deposit here, and then deliver the swaps.
+
+00:29:34.486 --> 00:29:38.836
+You can think of it as a smart contract but outside of a chain,
+
+00:29:38.836 --> 00:29:45.820
+call it an agentic smart contract. During the request for quote and the analysis of these
+
+00:29:45.820 --> 00:29:53.417
+requests, this system is also requesting the screening of all the information about the
+
+00:29:53.417 --> 00:29:55.015
+flow with Shield.
+
+00:29:55.015 --> 00:29:58.885
+And this is indeed the system that we've built for ourselves.
+
+00:29:58.885 --> 00:30:07.620
+It is the intelligence, chain health monitoring and money laundering prevention system.
+
+00:30:07.620 --> 00:30:12.636
+Earlier this year, around March, we figured out a drastic increase of the hacks happening
+
+00:30:12.636 --> 00:30:18.971
+in crypto, including AI-assisted hacks, and we needed to build a system that helps understand
+
+00:30:18.971 --> 00:30:23.135
+that the hacks are happening. We are working with our partners,
+
+00:30:23.135 --> 00:30:26.420
+we're purchasing the KYT information from our partners.
+
+00:30:26.420 --> 00:30:31.320
+With others, we are exchanging information on the hacks.
+
+00:30:31.320 --> 00:30:39.060
+We have our internal tools to monitor the health checks of different chains,
+
+00:30:39.060 --> 00:30:42.180
+because we are integrated with many of them.
+
+00:30:42.180 --> 00:30:48.520
+And this system has many, many times helped us to prevent the loss of money for our users,
+
+00:30:48.520 --> 00:30:55.320
+as well as prevented or stopped criminals from laundering money through the protocol.
+
+00:30:55.320 --> 00:31:03.560
+The most recent example of this was the hack of Bitcat of 385 million US dollars.
+
+00:31:03.560 --> 00:31:10.660
+Shield was able to detect this hack, and at the moment when it fully detected it,
+
+00:31:10.660 --> 00:31:15.920
+we refused the money laundering attempts of more than 50 million US dollars.
+
+00:31:15.920 --> 00:31:21.457
+About half a million US dollars went through the protocol before Shield understood that
+
+00:31:21.457 --> 00:31:26.602
+this is happening, and because of the way the One Click Swap is interacting with Shield,
+
+00:31:26.602 --> 00:31:32.255
+One Click Swap stopped the execution at that moment in time.
+
+00:31:32.255 --> 00:31:39.489
+Unfortunately, 166,000 US dollars had been traded through the system before Shield detected
+
+00:31:39.489 --> 00:31:46.930
+that this was happening. However, I do believe these stats are simply amazing.
+
+00:31:46.930 --> 00:31:54.910
+For 99% of the funds, the protocol said, we don't want to touch these funds,
+
+00:31:54.910 --> 00:32:04.625
+go somewhere else. And for like half a percent, like 1%, it was blocked during the execution.
+
+00:32:04.625 --> 00:32:14.824
+And with only a small percentage, like 0.3%, was actually going through the protocol.
+
+00:32:14.824 --> 00:32:19.115
+From my point of view, this is top-tier performance.
+
+00:32:19.115 --> 00:32:27.796
+NEAR Intents at the moment is settling more than half of the cross-chain trading market.
+
+00:32:27.796 --> 00:32:33.624
+I'm excluding the stablecoin bridging and ETH moving, so really trading,
+
+00:32:33.624 --> 00:32:39.817
+like Bitcoin into ETH. We observe the market fully, we know what is happening in the
+
+00:32:39.817 --> 00:32:45.289
+market, and there is no system in the market even close to what we are doing.
+
+00:32:45.289 --> 00:32:49.891
+Many of the protocols are not taking care of the security of their users,
+
+00:32:49.891 --> 00:32:53.560
+as well as the risks of the black liquidity that these users are getting.
+
+00:32:53.560 --> 00:32:57.802
+We're happy that, first of all, we are investing resources into this,
+
+00:32:57.802 --> 00:33:03.501
+and I truly believe that this is the right way to deal with all of these situations.
+
+00:33:03.501 --> 00:33:11.000
+Shield gives a lot of data on the user, the activity.
+
+00:33:11.000 --> 00:33:14.560
+But how does that then work, for example, with Shield and Zcash?
+
+00:33:14.560 --> 00:33:21.516
+How do you get to enough knowledge about the user if it comes from a place that is supposed
+
+00:33:21.516 --> 00:33:24.180
+to not have any information about the user?
+
+00:33:24.180 --> 00:33:29.020
+There are two levels of the answer. First, the simplest, the 80 IQ answer,
+
+00:33:29.020 --> 00:33:34.660
+is that while we cannot analyze Zcash, that's why Zcash is not analyzed.
+
+00:33:34.660 --> 00:33:44.080
+Now, if you're going to go to the 140 IQ answer, actually, the privacy protocols are
+
+00:33:44.080 --> 00:33:52.378
+private only from the inside. So, for example, transfers between shielded Zcash addresses,
+
+00:33:52.378 --> 00:33:57.775
+they are private. But if, for example, I'm depositing one ZEC into the shielded pool
+
+00:33:57.775 --> 00:34:01.060
+and in the next block I'm withdrawing one ZEC.
+
+00:34:01.060 --> 00:34:09.633
+Or maybe one ZEC is a bad example, but imagine that I'm depositing 1,357 ZEC and withdrawing
+
+00:34:09.633 --> 00:34:11.146
+exactly 1,357 ZEC.
+
+00:34:11.146 --> 00:34:15.480
+Without a gas cost for a single transaction.
+
+00:34:15.480 --> 00:34:19.660
+Yes. You cannot directly link these things together.
+
+00:34:19.660 --> 00:34:21.620
+But you can infer that it's the same.
+
+00:34:21.620 --> 00:34:25.380
+Yeah, but you can think that this is the case, right?
+
+00:34:25.380 --> 00:34:32.183
+Or maybe you withdraw in several transactions, and then later on you can try to cluster
+
+00:34:32.183 --> 00:34:36.060
+stuff and things like that. So there is no direct analysis.
+
+00:34:36.060 --> 00:34:42.240
+I'm not saying that I have a cheat code how to crack Zcash.
+
+00:34:42.240 --> 00:34:47.640
+But there are some additional things, some statistical, and this is called metadata analysis.
+
+00:34:47.640 --> 00:34:54.022
+From the metadata, Shield is able to find additional things and is able to understand
+
+00:34:54.022 --> 00:35:00.829
+whether the money is coming from previous activity that was leading to deposits of the
+
+00:35:00.829 --> 00:35:01.940
+black liquidity.
+
+00:35:01.940 --> 00:35:07.909
+The fact that Zcash is working like that, and this is very important to understand,
+
+00:35:07.909 --> 00:35:13.990
+and my thesis here is why Shield is an extremely good system for ZEC.
+
+00:35:13.990 --> 00:35:22.150
+The fact that Zcash is working like that is, in general, very attractive for the illicit
+
+00:35:22.150 --> 00:35:28.720
+actors, and they will try to get in. They will try to use it.
+
+00:35:28.720 --> 00:35:40.060
+Now, the current penetration of Zcash in the illicit dark markets is not very high,
+
+00:35:40.060 --> 00:35:45.302
+and it is great. However, we're sitting on a timer for this,
+
+00:35:45.302 --> 00:35:49.943
+right? They're going to start using the technology and they will try to on-ramp,
+
+00:35:49.943 --> 00:35:53.126
+they will try to launder money.
+
+00:35:53.126 --> 00:35:56.316
+We can end up in two versions of the world.
+
+00:35:56.316 --> 00:36:04.296
+The first one is that through ZEC we have a 10x of the market cap of ZEC traded of provably
+
+00:36:04.296 --> 00:36:11.849
+black liquidity. If we end up in this position, it means that the regulators are going
+
+00:36:11.849 --> 00:36:18.158
+to choke Zcash on the boundaries. The same thing that happened with Monero is going to
+
+00:36:18.158 --> 00:36:23.160
+happen with Zcash. I don't want to be in this position.
+
+00:36:23.160 --> 00:36:29.720
+Instead, I would like to self-regulate the boundaries of Zcash.
+
+00:36:29.720 --> 00:36:35.007
+Centralized venues are already doing this through KYC and knowing what people are trading
+
+00:36:35.007 --> 00:36:37.394
+and so on. But this is not the best system.
+
+00:36:37.394 --> 00:36:43.579
+You know that people on dark markets are able to buy KYC accounts on the centralized
+
+00:36:43.579 --> 00:36:49.750
+exchanges, right? Systems need to improve, but also on the decentralized side you also
+
+00:36:49.750 --> 00:36:53.587
+need to do something, and Shield is exactly the answer for Zcash,
+
+00:36:53.587 --> 00:37:00.933
+how to limit the flow of illicit funds into Zcash so that Zcash does not become a marginal
+
+00:37:00.933 --> 00:37:05.560
+solution that everybody doesn't want to touch.
+
+00:37:05.560 --> 00:37:11.824
+Shield is one of the best systems that exist in the market to keep ZEC legitimate for
+
+00:37:11.824 --> 00:37:21.971
+a very long period of time. I highly encourage all of the systems and all of the wallets
+
+00:37:21.971 --> 00:37:28.220
+that do support Zcash and swaps into Zcash to make sure that you're using NEAR Intents,
+
+00:37:28.220 --> 00:37:34.300
+because then together we are able to protect Zcash with an additional level of shielding.
+
+00:37:34.300 --> 00:37:37.829
+That makes sense. What's on the roadmap for the future?
+
+00:37:37.829 --> 00:37:43.432
+Where are you looking at expanding? Because right now my understanding is that you guys
+
+00:37:43.432 --> 00:37:45.520
+have been building Confidential Intents.
+
+00:37:45.520 --> 00:37:52.146
+What's next? Will we have, I don't know, maybe perps, maybe all sorts of new trading mechanisms?
+
+00:37:52.146 --> 00:37:57.568
+Yeah, in general our idea is to make sure that all of the financial primitives are available
+
+00:37:57.568 --> 00:38:06.726
+in the confidential mode. We are moving all of the swapping features to a confidential setup.
+
+00:38:06.726 --> 00:38:10.554
+This is already true for some of the front end, like near.com,
+
+00:38:10.554 --> 00:38:15.794
+where everything is confidential, but we are also going to move the B2B integrations
+
+00:38:15.794 --> 00:38:20.100
+of our partners, and there are final things that are happening,
+
+00:38:20.100 --> 00:38:28.738
+and it's going to be not very visible to anyone how this change is happening.
+
+00:38:28.738 --> 00:38:33.280
+After this, all of the financial primitives are going to be private.
+
+00:38:33.280 --> 00:38:44.100
+This is extremely good for ordinary competition between partners who are using NEAR Intents,
+
+00:38:44.100 --> 00:38:49.231
+because now with Confidential Intents their fees are going to be also confidential.
+
+00:38:49.231 --> 00:38:56.758
+Before that, thanks to the public blockchains, we were able to analyze all of the state
+
+00:38:56.758 --> 00:39:00.268
+of the market, and all of this, right?
+
+00:39:00.268 --> 00:39:06.049
+So that's one thing, more financial primitives are going to go there.
+
+00:39:06.049 --> 00:39:11.806
+I think we're in a pretty good spot with the spot market, pun intended,
+
+00:39:11.806 --> 00:39:16.963
+but there are more types of markets that need to be there.
+
+00:39:16.963 --> 00:39:20.793
+We are working on what is called One Click Earn.
+
+00:39:20.793 --> 00:39:26.533
+This is a solution that aggregates all of the different yield mechanisms available on
+
+00:39:26.533 --> 00:39:33.957
+public chains. We do have plans to launch internal yield opportunities inside Confidential
+
+00:39:33.957 --> 00:39:45.135
+Intents, so that the actions that the users are taking are absolutely not available to
+
+00:39:45.135 --> 00:39:46.485
+an external party.
+
+00:39:46.485 --> 00:39:53.620
+What is the difference here? Imagine I'm trying to deploy my assets into Aave on Ethereum
+
+00:39:53.620 --> 00:39:59.040
+mainnet from Confidential Intents. There will be no link to my particular account,
+
+00:39:59.040 --> 00:40:05.065
+but the world is going to see, because you need to do it on Ethereum mainnet,
+
+00:40:05.065 --> 00:40:09.575
+that somebody just deposited some tokens in Aave.
+
+00:40:09.575 --> 00:40:14.469
+It's not Alex, it's not Max, but somebody.
+
+00:40:14.469 --> 00:40:22.150
+Yeah, this is suboptimal. It's much better if we would have Aave inside of Confidential
+
+00:40:22.150 --> 00:40:29.053
+Intents, and then there I'm depositing my money into the pool and the world doesn't know
+
+00:40:29.053 --> 00:40:33.187
+that there was even a transaction besides the lending.
+
+00:40:33.187 --> 00:40:39.961
+And in general there are more use cases of yield opportunities that heavily make sense
+
+00:40:39.961 --> 00:40:42.260
+for privacy there.
+
+00:40:42.260 --> 00:40:52.150
+In general, the whole traditional financial infrastructure is built on top of the premise
+
+00:40:52.150 --> 00:40:57.621
+that everything is private. Privacy in finance is written in all of the regulations,
+
+00:40:57.621 --> 00:41:01.742
+and it is so natural that we don't even think about it.
+
+00:41:01.742 --> 00:41:08.620
+I'm taking my banking card, I'm paying for a coffee, and it is so natural that the person
+
+00:41:08.620 --> 00:41:12.428
+on the other side of the counter doesn't know how much money I have,
+
+00:41:12.428 --> 00:41:16.093
+of course doesn't know all of the transaction history that I have.
+
+00:41:16.093 --> 00:41:22.474
+Well, welcome to the crypto world. This is not like that at the moment with public blockchains.
+
+00:41:22.474 --> 00:41:23.801
+You say what?
+
+00:41:23.801 --> 00:41:31.624
+Yes, you're doing the transaction with your crypto card, and the user on the other side
+
+00:41:31.624 --> 00:41:38.739
+sees that this is this provider, he checks the latest blocks on the Ethereum or Base
+
+00:41:38.739 --> 00:41:43.490
+blockchain, and he suddenly sees your transfer, and then he sees all of your balances
+
+00:41:43.490 --> 00:41:45.960
+and all of your transaction history, and so on.
+
+00:41:45.960 --> 00:41:52.360
+This is the world. Crypto right now, for finance, is a Black Mirror,
+
+00:41:52.360 --> 00:41:57.899
+and we need to bring back normality into the financial world.
+
+00:41:57.899 --> 00:42:05.155
+The reason why it happened is that we didn't have other ways to implement decentralized
+
+00:42:05.155 --> 00:42:09.726
+systems back in 2009, and that was the result of it.
+
+00:42:09.726 --> 00:42:13.579
+But now we have many more technologies available at our hand,
+
+00:42:13.579 --> 00:42:16.566
+including trusted execution environments, including ZK systems,
+
+00:42:16.566 --> 00:42:20.120
+and more and more of the important things.
+
+00:42:20.120 --> 00:42:26.620
+That's why we can rebuild it and bring back normality, so that ordinary people who are
+
+00:42:26.620 --> 00:42:30.971
+expecting privacy by default, who are not even asking the question whether something
+
+00:42:30.971 --> 00:42:35.959
+is private, who know that it should be private because that's the only experience they
+
+00:42:35.959 --> 00:42:45.385
+have been having in the financial world, we can bring these people towards the crypto primitives.
+
+00:42:45.385 --> 00:42:50.020
+Had Bitcoin been created after Zcash, no one would be using Bitcoin,
+
+00:42:50.020 --> 00:42:57.153
+right? Privacy is just a feature that is always a plus.
+
+00:42:57.153 --> 00:43:04.044
+What's the strategy then with AI? Do these two work together?
+
+00:43:04.044 --> 00:43:10.224
+One of the main narratives in crypto in the past year or two has been agentic,
+
+00:43:10.224 --> 00:43:15.027
+quote unquote, I hate this word, but agentic finance.
+
+00:43:15.027 --> 00:43:24.260
+It does make sense that your LLM, your most trusted chief of staff essentially,
+
+00:43:24.260 --> 00:43:31.026
+would make transactions for you and would book things, buy things,
+
+00:43:31.026 --> 00:43:35.545
+and it would make sense that this would go through something like NEAR Intents to be
+
+00:43:35.545 --> 00:43:40.212
+able to swap in and out of the preferred currency of the recipients.
+
+00:43:40.212 --> 00:43:42.896
+Is that part of the roadmap?
+
+00:43:42.896 --> 00:43:53.036
+Oh, Max, you're up for a journey, so strap on, and I'm gonna tell you the vision of the
+
+00:43:53.036 --> 00:44:01.573
+future that is extremely complicated for us to explain to an ordinary ATQ person on crypto Twitter.
+
+00:44:01.573 --> 00:44:06.580
+It's very hard to put inside of only one single tweet.
+
+00:44:06.580 --> 00:44:14.411
+But this vision is exactly the thing that we generated together with Ilia on some August
+
+00:44:14.411 --> 00:44:22.069
+evening in 2024, when we made a decision to bring Intents as a part of the NEAR brand.
+
+00:44:22.069 --> 00:44:27.458
+We have been thinking about the future of the world, how it is going to look.
+
+00:44:27.458 --> 00:44:34.940
+Clearly AI is somewhere there, it's happening, it's going to change the way we are working.
+
+00:44:34.940 --> 00:44:39.082
+But what are the fundamentals when I'm interacting with the world?
+
+00:44:39.082 --> 00:44:44.960
+There are two modes. The first one is that I know at least roughly what I want.
+
+00:44:44.960 --> 00:44:51.366
+I would like to get transported to a podcast studio, I would like to get some food,
+
+00:44:51.366 --> 00:44:57.307
+I would like to learn Portuguese, I would like to, I don't know,
+
+00:44:57.307 --> 00:45:02.946
+buy a car. And there is another mode, when I don't know what I want.
+
+00:45:02.946 --> 00:45:07.616
+I'm opening up YouTube, I'm watching some videos, I'm opening up Twitter,
+
+00:45:07.616 --> 00:45:13.282
+somebody's saying something, I'm opening pump.fun and I don't know the meme coin that
+
+00:45:13.282 --> 00:45:14.768
+I want to buy.
+
+00:45:14.768 --> 00:45:15.507
+Yeah.
+
+00:45:15.507 --> 00:45:19.572
+And so this is another type of interaction with the world.
+
+00:45:19.572 --> 00:45:25.474
+We should normally assume that AI is going to help us with these interactions,
+
+00:45:25.474 --> 00:45:34.413
+and probably it is going to help us mostly with the interactions when I don't know what
+
+00:45:34.413 --> 00:45:41.167
+I want. I need a feed of information, and in the current systems this is social networks
+
+00:45:41.167 --> 00:45:46.252
+that are giving you the feed of things. It will be AI-assisted,
+
+00:45:46.252 --> 00:45:51.694
+right? So AI is gonna understand what I want and give it to me.
+
+00:45:51.694 --> 00:45:56.803
+Or maybe not what I want, but what is monetizable the best.
+
+00:45:56.803 --> 00:46:00.740
+That's a pretty bad type of world. I don't want to live in this.
+
+00:46:00.740 --> 00:46:06.939
+I don't want to waste my time. I would like the version of the world where this AI is
+
+00:46:06.939 --> 00:46:13.160
+actually protecting my interests, where it knows that I have a long-term goal of learning
+
+00:46:13.160 --> 00:46:18.807
+Portuguese, and that's why, instead of viral TikTok videos, it sometimes gives me something
+
+00:46:18.807 --> 00:46:26.071
+to practice Portuguese. It knows that I have two kids, and then it helps me with some
+
+00:46:26.071 --> 00:46:32.900
+kind of role-playing models to help me educate how I should have conversations with kids,
+
+00:46:32.900 --> 00:46:38.300
+and some other things. It knows all of my deepest things because it's my chief of staff.
+
+00:46:38.300 --> 00:46:41.420
+So it is playing on my side.
+
+00:46:41.420 --> 00:46:46.460
+Hence, we need to have a user-owned AI, and this is what NEAR AI is building.
+
+00:46:46.460 --> 00:46:52.040
+Private inference and all of the things, the AI that is working on the side of the user.
+
+00:46:52.040 --> 00:47:00.180
+It cannot be monetized, because if it is monetized, then it can push you towards bigger usage.
+
+00:47:00.180 --> 00:47:04.840
+So you cannot earn money here. It needs to work.
+
+00:47:04.840 --> 00:47:10.240
+But if it cannot earn money here, because right now social networks are earning money
+
+00:47:10.240 --> 00:47:13.220
+on your attention, on ads, right, you don't want to do this,
+
+00:47:13.220 --> 00:47:18.420
+because then it is not user-owned. So if it is not here where you can earn money,
+
+00:47:18.420 --> 00:47:24.076
+where can you? You can on the path where the user knows what he wants.
+
+00:47:24.076 --> 00:47:30.407
+I want to buy a car. It's okay for me to pay, instead of $100,000,
+
+00:47:30.407 --> 00:47:34.962
+101. This is how e-commerce is working. Somewhere there, in Amazon,
+
+00:47:34.962 --> 00:47:37.704
+there is some kind of commission between different things.
+
+00:47:37.704 --> 00:47:40.185
+It's working and you are okay with that.
+
+00:47:40.185 --> 00:47:43.302
+We're all used to this. It's not a problem.
+
+00:47:43.302 --> 00:47:45.691
+I'm paying here a commission for convenience.
+
+00:47:45.691 --> 00:47:49.736
+Yes, user-owned AI is going to help you to find the best solution,
+
+00:47:49.736 --> 00:47:57.214
+whether it is this or that car, and it will know sufficiently enough about you to help
+
+00:47:57.214 --> 00:48:02.637
+you and to shorten the list of the cars.
+
+00:48:02.637 --> 00:48:09.229
+It is a smaller thing, but the e-commerce-style thing and the commissions there,
+
+00:48:09.229 --> 00:48:16.895
+this is a place where the whole overall platform can earn money.
+
+00:48:16.895 --> 00:48:21.252
+What are these things? These are different intents of the user.
+
+00:48:21.252 --> 00:48:27.560
+He wants to purchase a car, wants to purchase ZEC with his USDC from Ethereum.
+
+00:48:27.560 --> 00:48:32.432
+This is where NEAR Intents is standing. We want to have a decentralized protocol where
+
+00:48:32.432 --> 00:48:36.414
+different sides of the market can come together, fulfill intents,
+
+00:48:36.414 --> 00:48:42.450
+have a coincidence of intents, and are able to perform these trades.
+
+00:48:42.450 --> 00:48:44.790
+This is what NEAR Intents is.
+
+00:48:44.790 --> 00:48:51.299
+When we understood that this is how we are seeing the future of the world,
+
+00:48:51.299 --> 00:48:56.440
+this vision is the reason why NEAR is standing on two legs.
+
+00:48:56.440 --> 00:49:05.120
+Why we're building user-owned AI together with seemingly very distant financial primitives
+
+00:49:05.120 --> 00:49:08.380
+and a decentralized protocol for financial primitives.
+
+00:49:08.380 --> 00:49:14.106
+These are not separate things. User-owned AI cannot work without a thing that is going
+
+00:49:14.106 --> 00:49:22.800
+to pay for it, which is the intents. Intents are not able to work without a smart assistant
+
+00:49:22.800 --> 00:49:28.027
+that helps users to navigate within all of these different options of providers.
+
+00:49:28.027 --> 00:49:33.144
+This is our vision for the future. This is not something that ever has been translated
+
+00:49:33.144 --> 00:49:37.542
+publicly, and so this is probably the first podcast where people are hearing about this.
+
+00:49:37.542 --> 00:49:42.392
+As you can see, this is a little bit of a rough pitch, but I hope that the whole idea
+
+00:49:42.392 --> 00:49:47.111
+of why these two things are there, and why we have been building towards this vision
+
+00:49:47.111 --> 00:49:48.649
+for already more than two years, is clear.
+
+00:49:48.649 --> 00:49:52.616
+This is what we're building within NEAR, and this is the future that we're building towards.
+
+00:49:52.616 --> 00:49:59.738
+I think one of the largest criticisms I have right now for ChatGPT,
+
+00:49:59.738 --> 00:50:04.823
+Claude and others is that the model is not aligned with you.
+
+00:50:04.823 --> 00:50:08.736
+The model is aligned with Anthropic's constitution and principles,
+
+00:50:08.736 --> 00:50:15.190
+but really it should be aligned with the user, because otherwise you really get into
+
+00:50:15.190 --> 00:50:22.853
+issues where the model somehow knows best, and there's this paternalistic aspect to it,
+
+00:50:22.853 --> 00:50:25.521
+which is really frustrating.
+
+00:50:25.521 --> 00:50:33.814
+Absolutely, I'm with you. I'm thinking, when I got the next thought in my head,
+
+00:50:33.814 --> 00:50:38.615
+I actually became extremely anxious. Hopefully nobody who's listening to this is going
+
+00:50:38.615 --> 00:50:42.238
+to get extremely anxious, but here is something to think about.
+
+00:50:42.238 --> 00:50:45.589
+Google has made an amazing business on ads.
+
+00:50:45.589 --> 00:50:54.010
+Out of just several words that you're putting into the search bar,
+
+00:50:54.010 --> 00:50:59.948
+it is able to understand so much about you that it created the system that they are using,
+
+00:50:59.948 --> 00:51:06.080
+which is just printing money. Google is the highest revenue business ever built in history,
+
+00:51:06.080 --> 00:51:11.837
+out of three words. And to Google, and to Anthropic and OpenAI,
+
+00:51:11.837 --> 00:51:16.053
+what is the number of words that we're sending to them?
+
+00:51:16.053 --> 00:51:16.820
+Yeah.
+
+00:51:16.820 --> 00:51:24.747
+The amount of context that we are sharing with these centralized entities is several
+
+00:51:24.747 --> 00:51:32.000
+orders of magnitude bigger than what we have been putting in the Google search bar.
+
+00:51:32.000 --> 00:51:40.180
+Obviously they're going to figure out how to monetize us even more than Google does.
+
+00:51:40.180 --> 00:51:47.210
+What I'm afraid of is that, based on this, following their commercial interests,
+
+00:51:47.210 --> 00:51:56.900
+they're gonna extract money from us, either in the form of ads or maybe in the form of
+
+00:51:56.900 --> 00:52:02.897
+shaping our opinions. What I'm afraid of is that if we continue to use centralized AI
+
+00:52:02.897 --> 00:52:07.772
+providers, at some point in time we would not be able to answer the question whether
+
+00:52:07.772 --> 00:52:14.932
+this thought is ours or it is coming from Anthropic or OpenAI or Google or Grok or whatever.
+
+00:52:14.932 --> 00:52:19.890
+Obviously this is an alarmist, forward-looking thing and blah blah blah,
+
+00:52:19.890 --> 00:52:24.473
+all of this stuff, but that's the reason why I've been working for more than 10 years
+
+00:52:24.473 --> 00:52:29.986
+in the crypto vertical, because all of these questions are extremely deep and very close
+
+00:52:29.986 --> 00:52:34.093
+to my heart. I'm thinking about this. I'm a little bit afraid of this future.
+
+00:52:34.093 --> 00:52:36.213
+I don't want this to happen.
+
+00:52:36.213 --> 00:52:40.925
+Gladly, there are two things that are helping us to fight this.
+
+00:52:40.925 --> 00:52:47.710
+First of all, the open-weight models are becoming close to the closed-weight,
+
+00:52:47.710 --> 00:52:53.096
+because of the distillation of the closed-source ones and so on.
+
+00:52:53.096 --> 00:52:57.996
+This is happening. There are many players in the market who are building towards the
+
+00:52:57.996 --> 00:53:03.980
+open-weight models, which is great. And the second thing is that we have these very strange
+
+00:53:03.980 --> 00:53:10.164
+cases that are happening, like with the Navier-Stokes problem and others,
+
+00:53:10.164 --> 00:53:14.634
+where we already see that these companies, the centralized authorities,
+
+00:53:14.634 --> 00:53:21.693
+are starting to heavily utilize and extract value from all of the data that people are
+
+00:53:21.693 --> 00:53:24.029
+feeding into them. It's already happening.
+
+00:53:24.029 --> 00:53:28.067
+Some researchers have been working on a complicated problem,
+
+00:53:28.067 --> 00:53:33.035
+and a week after, OpenAI is releasing the solution to this problem.
+
+00:53:33.035 --> 00:53:34.466
+Oh my god.
+
+00:53:34.466 --> 00:53:39.268
+Why? It's very interesting. Nobody has been thinking about this for years,
+
+00:53:39.268 --> 00:53:43.139
+and now OpenAI comes with that.
+
+00:53:43.139 --> 00:53:49.675
+That's exactly it. We see that individual users are not taking care of it that much at
+
+00:53:49.675 --> 00:53:55.625
+this moment in time, but businesses start to think very carefully about where they're
+
+00:53:55.625 --> 00:54:05.402
+putting their data. Many businesses are banning ChatGPT and Claude for individual users.
+
+00:54:05.402 --> 00:54:10.358
+Imagine a business like GSK. They have some kind of compound,
+
+00:54:10.358 --> 00:54:13.280
+the molecule that is treating some particular disease.
+
+00:54:13.280 --> 00:54:18.902
+They have put hundreds of millions in research and tests of this molecule,
+
+00:54:18.902 --> 00:54:24.440
+and they're producing the drug that they're going to monetize for a long period of time,
+
+00:54:24.440 --> 00:54:30.580
+and the patents and all of the stuff, and it leaks out to the AI companies.
+
+00:54:30.580 --> 00:54:31.220
+That's it.
+
+00:54:31.220 --> 00:54:34.300
+Of course. The whole business is dead.
+
+00:54:34.300 --> 00:54:38.520
+Businesses are becoming much more aware of what is happening there,
+
+00:54:38.520 --> 00:54:47.538
+and I'm very glad that we are getting these alarming signs that early in the development
+
+00:54:47.538 --> 00:54:54.900
+of AI. We see the increase of the usage of the open models.
+
+00:54:54.900 --> 00:55:00.480
+We see people more asking questions around, okay, how to keep the data private.
+
+00:55:00.480 --> 00:55:04.300
+And it's great that NEAR has already built the NEAR AI Cloud,
+
+00:55:04.300 --> 00:55:11.029
+which is the system that allows for end-to-end encrypted inference.
+
+00:55:11.029 --> 00:55:16.218
+Obviously, companies like GSK can build a data center, but this is not their core thing
+
+00:55:16.218 --> 00:55:21.658
+that they need to do. They would like just to purchase from a cloud some inference and
+
+00:55:21.658 --> 00:55:28.127
+not put tons of capex into it, just pay a little bit more and then turn it on and turn
+
+00:55:28.127 --> 00:55:32.980
+it off when they want. That's why you need to have a cloud solution for them.
+
+00:55:32.980 --> 00:55:39.680
+And NEAR's private inference solution is exactly what is needed for this type of company.
+
+00:55:39.680 --> 00:55:46.026
+That's really interesting. So how decentralized is NEAR AI on one front and NEAR Intents
+
+00:55:46.026 --> 00:55:49.120
+on the other front? Because my understanding is, for example,
+
+00:55:49.120 --> 00:55:56.373
+for NEAR Intents, the underlying protocol is decentralized, but the way you can interact
+
+00:55:56.373 --> 00:56:01.027
+with the protocol through this One Click Swap API is, for example,
+
+00:56:01.027 --> 00:56:05.691
+a centralized element of it, which by the way is completely fine,
+
+00:56:05.691 --> 00:56:09.256
+given I'm assuming you're able to use the protocol directly.
+
+00:56:09.256 --> 00:56:13.019
+Absolutely. The smart contracts you are able to use directly.
+
+00:56:13.019 --> 00:56:17.730
+One Click Swap is a convenience mechanism for wallets to integrate.
+
+00:56:17.730 --> 00:56:21.794
+If they want, they can use low-level primitives, no problem.
+
+00:56:21.794 --> 00:56:28.437
+But it is non-custodial, because it works inside of the TEE and the operators are not
+
+00:56:28.437 --> 00:56:33.944
+able to access it. The same stands for the solver bus, or the matching engine.
+
+00:56:33.944 --> 00:56:39.420
+It can go down, it can be killed, it will be less convenient to find the counterparty
+
+00:56:39.420 --> 00:56:45.691
+to trade, right? But it does not mean that the people who run this service are able to
+
+00:56:45.691 --> 00:56:47.343
+steal anything from people.
+
+00:56:47.343 --> 00:56:47.843
+Right.
+
+00:56:47.843 --> 00:56:53.307
+NEAR AI is in general an open standard, so many people are able to take the software
+
+00:56:53.307 --> 00:56:59.777
+of NEAR AI and run this software. You need to have a very specific set of hardware to
+
+00:56:59.777 --> 00:57:08.078
+run it, because it requires the same trusted execution environment for both CPUs and
+
+00:57:08.078 --> 00:57:15.159
+GPUs, and probably it's going to be very hard for random people from the street to start
+
+00:57:15.159 --> 00:57:21.346
+running this stuff. But it's all developed in a way that, in general,
+
+00:57:21.346 --> 00:57:25.031
+this is open-source software, so people are able to just take it,
+
+00:57:25.031 --> 00:57:31.082
+run it and serve the inference. The question that needs to be resolved here is,
+
+00:57:31.082 --> 00:57:35.089
+okay, if you're running this model and you're serving the inference,
+
+00:57:35.089 --> 00:57:40.084
+how are you going to get paid? And here the good thing about all this stuff is that it
+
+00:57:40.084 --> 00:57:42.198
+is integrated directly with the NEAR Protocol.
+
+00:57:42.198 --> 00:57:47.082
+The vision for the future is that, as NEAR server-side inference is growing,
+
+00:57:47.082 --> 00:57:57.352
+or supply is growing, and more and more operators of GPUs are connecting to the network,
+
+00:57:57.352 --> 00:58:04.273
+they're setting up their operations there, there is a way to ask the providers to get
+
+00:58:04.273 --> 00:58:13.221
+some particular models inside of them. Interestingly, the user will be able to use his
+
+00:58:13.221 --> 00:58:19.641
+own models that he doesn't want to share the weights of, because he can establish a secure
+
+00:58:19.641 --> 00:58:23.395
+connection with the trusted execution environment on the operator side,
+
+00:58:23.395 --> 00:58:29.563
+get an encryption key from it, encrypt the model weights and send them to the operator.
+
+00:58:29.563 --> 00:58:34.780
+So now this model with encrypted weights is sitting there and the operator is not able
+
+00:58:34.780 --> 00:58:39.211
+to see what the weights are. They are decrypted only inside of the TEE.
+
+00:58:39.211 --> 00:58:43.757
+This is also an interesting thing. If you've developed inside of your company your proprietary
+
+00:58:43.757 --> 00:58:48.968
+model, and you don't want to serve it as an inference, you don't want to think about
+
+00:58:48.968 --> 00:58:52.160
+it, you can buy the inference from the providers for this model,
+
+00:58:52.160 --> 00:58:58.564
+and then you are able to perform the payment to this provider using the NEAR token.
+
+00:58:58.564 --> 00:59:05.040
+This is a natural thing, and the payments for inference are micropayments.
+
+00:59:05.040 --> 00:59:10.140
+We are already seeing it with the labs, with OpenRouter and stuff like that.
+
+00:59:10.140 --> 00:59:14.241
+You need to calculate the tokens that you're generating and all of the stuff.
+
+00:59:14.241 --> 00:59:17.528
+That's a natural way how it works.
+
+00:59:17.528 --> 00:59:22.593
+And that's why scalable blockchains like NEAR, that is able to support like a million
+
+00:59:22.593 --> 00:59:25.560
+transactions per second, which we have seen in tests...
+
+00:59:25.560 --> 00:59:28.380
+Yeah, this is an amazing solution for this.
+
+00:59:28.380 --> 00:59:31.500
+NEAR Protocol is the economic backbone and the settlement layer.
+
+00:59:31.500 --> 00:59:37.940
+Then we have NEAR AI, a great infrastructure for user-owned AI,
+
+00:59:37.940 --> 00:59:45.586
+where both supply side and demand side can connect, and then NEAR Intents on top of this
+
+00:59:45.586 --> 00:59:50.428
+as an intent settlement protocol, with many more great products that can go on top.
+
+00:59:50.428 --> 00:59:54.737
+They can come to NEAR and be developed on NEAR.
+
+00:59:54.737 --> 00:59:57.659
+These are the things that we are building here.
+
+00:59:57.659 --> 01:00:01.394
+What is the current traction of NEAR Intents and NEAR AI?
+
+01:00:01.394 --> 01:00:04.425
+How are we doing on the metrics?
+
+01:00:04.425 --> 01:00:10.820
+Yeah, NEAR Intents is definitely way further on the traction side at the moment.
+
+01:00:10.820 --> 01:00:15.215
+NEAR Intents is a leader in decentralized cross-chain protocols.
+
+01:00:15.215 --> 01:00:21.460
+As I was mentioning, we're settling approximately half of the cross-chain trading market
+
+01:00:21.460 --> 01:00:25.780
+at the moment. We are integrated with all of the major wallets,
+
+01:00:25.780 --> 01:00:31.122
+and we are trying to protect them with Shield and make sure that the hacks are contained.
+
+01:00:31.122 --> 01:00:38.864
+With NEAR AI, the product was early to market, and in our case the problems appeared
+
+01:00:38.864 --> 01:00:43.918
+only recently, right? We always knew that this is an important thing to take care of,
+
+01:00:43.918 --> 01:00:48.866
+and again, as I said, more than two years ago we were thinking about this future world,
+
+01:00:48.866 --> 01:00:52.773
+and that's why we have been building NEAR AI all this time.
+
+01:00:52.773 --> 01:00:56.806
+It really takes time to build a proper end-to-end encrypted system,
+
+01:00:56.806 --> 01:01:01.692
+with attestations and all this stuff. So the system is there,
+
+01:01:01.692 --> 01:01:09.420
+and now the demand is coming. NEAR AI is doubling every month in usage at this point,
+
+01:01:09.420 --> 01:01:14.535
+and we are purchasing a bunch of new equipment to serve more needs.
+
+01:01:14.535 --> 01:01:20.082
+Obviously we are one of the participants in the network, and in case you're running a
+
+01:01:20.082 --> 01:01:27.372
+data center and you're willing to participate in this, there is a bunch of demand for
+
+01:01:27.372 --> 01:01:34.288
+private inference. Come to us, we'll help you to connect to the system and serve your users.
+
+01:01:34.288 --> 01:01:38.032
+We're still talking here about small amounts, now?
+
+01:01:38.032 --> 01:01:44.944
+One of the prominent customers of NEAR AI is Brave.
+
+01:01:44.944 --> 01:01:49.396
+Brave is a long-standing partner, very focused on user privacy.
+
+01:01:49.396 --> 01:01:55.023
+Their AI assistant, Leo, is running on top of NEAR inference.
+
+01:01:55.023 --> 01:02:02.500
+Another partner is Venice, and the only end-to-end encrypted inference that is available
+
+01:02:02.500 --> 01:02:09.400
+in Venice is NEAR AI. No other providers have the end-to-end encryption there.
+
+01:02:09.400 --> 01:02:14.540
+Once again, it's a little bit less relevant for individuals and for the retail market
+
+01:02:14.540 --> 01:02:21.000
+that Venice is targeting. There are many deals in the pipeline with bigger clients out there.
+
+01:02:21.000 --> 01:02:30.344
+Final question. What is the vision for NEAR in the long run?
+
+01:02:30.344 --> 01:02:36.812
+All these smart contract blockchains have tried, sometimes successfully,
+
+01:02:36.812 --> 01:02:42.612
+sometimes unsuccessfully, to find product-market fit.
+
+01:02:42.612 --> 01:02:49.984
+Ethereum positions itself as the world's supercomputer, Solana is positioning itself
+
+01:02:49.984 --> 01:02:55.793
+around these internet capital markets, as they call them.
+
+01:02:55.793 --> 01:02:56.958
+Where's NEAR at?
+
+01:02:56.958 --> 01:03:05.682
+What I have been recently thinking is that there is no universal way to value L1 blockchains
+
+01:03:05.682 --> 01:03:11.982
+and position the blockchains, and there needs to be some kind of social consensus about
+
+01:03:11.982 --> 01:03:16.457
+what the blockchain is, and for everybody it can be a little bit different.
+
+01:03:16.457 --> 01:03:21.685
+I don't think that NEAR reached the point where there is a social consensus about what
+
+01:03:21.685 --> 01:03:27.176
+NEAR is. I was telling you about this future that we are trying to build with user-owned
+
+01:03:27.176 --> 01:03:30.212
+AI and the Intents protocol, how they are combined together,
+
+01:03:30.212 --> 01:03:33.129
+and why it is important to build this infrastructure.
+
+01:03:33.129 --> 01:03:36.640
+This can be one thing. What is this position?
+
+01:03:36.640 --> 01:03:41.060
+I don't know, maybe this is the future infrastructure of the world,
+
+01:03:41.060 --> 01:03:41.960
+something like that.
+
+01:03:41.960 --> 01:03:46.800
+From the standpoint of Intents only, if we're looking at the financial primitives in
+
+01:03:46.800 --> 01:03:52.634
+crypto, we can tell that Intents itself is a universal liquidity layer.
+
+01:03:52.634 --> 01:03:57.351
+We are building a universal liquidity layer for crypto, but this is smaller than NEAR.
+
+01:03:57.351 --> 01:04:03.204
+This is just one application on NEAR. You can think of NEAR as a protocol that actually
+
+01:04:03.204 --> 01:04:07.167
+achieved everything that Ethereum stated in the beginning.
+
+01:04:07.167 --> 01:04:12.737
+NEAR is infinite, I can't say infinitely, but it is pretty scalable,
+
+01:04:12.737 --> 01:04:15.799
+up to one million transactions per second.
+
+01:04:15.799 --> 01:04:16.299
+Wow.
+
+01:04:16.299 --> 01:04:23.143
+Without L2s. It has privacy features, and the size of the privacy pool of NEAR Intents
+
+01:04:23.143 --> 01:04:29.127
+is approximately 200 million, which is bigger than any privacy protocol with the exception
+
+01:04:29.127 --> 01:04:34.220
+of Tornado Cash. I'm leaving Zcash and Monero aside here.
+
+01:04:34.220 --> 01:04:39.900
+So we're bigger than everybody else on the privacy play.
+
+01:04:39.900 --> 01:04:43.980
+We are executing the transition to post-quantum cryptography.
+
+01:04:43.980 --> 01:04:47.800
+Now users are able to create accounts with post-quantum keys,
+
+01:04:47.800 --> 01:04:52.340
+and surprise, you also can just rotate the keys in your NEAR account.
+
+01:04:52.340 --> 01:04:57.600
+So one can think that, well, maybe NEAR is a version of Ethereum,
+
+01:04:57.600 --> 01:05:00.980
+a version of the world computer that actually made it.
+
+01:05:00.980 --> 01:05:04.780
+Maybe for some people this will be a reasonable thinking.
+
+01:05:04.780 --> 01:05:14.090
+Or maybe NEAR is just a bunch of guys that are always early with technologies that then
+
+01:05:14.090 --> 01:05:21.480
+get adopted by the world. NEAR started itself as an AI startup back in 2018,
+
+01:05:21.480 --> 01:05:28.438
+with an idea to create what is now known as vibe coding.
+
+01:05:28.438 --> 01:05:34.389
+It started with this idea that machines are going to write the code for us and humans
+
+01:05:34.389 --> 01:05:43.345
+can just talk with them. The thing that is happening there is just translating from English
+
+01:05:43.345 --> 01:05:47.740
+into Python. This is what needs to be done.
+
+01:05:47.740 --> 01:05:51.880
+And they figured out that you need to have data, and in order to get the data,
+
+01:05:51.880 --> 01:05:58.082
+you need to get people to contribute the data, and in order to get them contributing
+
+01:05:58.082 --> 01:06:01.928
+data, you need to pay them, and the payment system is pretty bad.
+
+01:06:01.928 --> 01:06:06.103
+So they decided that we need to build a blockchain to have a payment system.
+
+01:06:06.103 --> 01:06:09.146
+And once this was done, once the scalability was figured out,
+
+01:06:09.146 --> 01:06:12.906
+they were continuing to do AI all of this time.
+
+01:06:12.906 --> 01:06:18.788
+Alex Skidanov, the co-founder of NEAR, has been focusing on this for a very,
+
+01:06:18.788 --> 01:06:21.956
+very long time. This was their vibe coding.
+
+01:06:21.956 --> 01:06:25.520
+They were working on it in 2018.
+
+01:06:25.520 --> 01:06:32.187
+In 2020, the decisions on account abstraction were already in place,
+
+01:06:32.187 --> 01:06:37.893
+which in Ethereum nobody had ever been thinking about.
+
+01:06:37.893 --> 01:06:41.962
+Chain signatures, super early. Complicated bridges in 2021.
+
+01:06:41.962 --> 01:06:51.103
+Scalability through L2 chains, this is what Aurora did, it was not on the roadmap in
+
+01:06:51.103 --> 01:06:56.359
+2021, and in 2020 we were actually working already on this stuff.
+
+01:06:56.359 --> 01:07:03.515
+There are so many different technologies that this team, this set of people who are working
+
+01:07:03.515 --> 01:07:09.278
+here, are doing. And some of them, for example Intents, are getting product-market fit
+
+01:07:09.278 --> 01:07:12.728
+here and there, and there will be something else and something else and something else
+
+01:07:12.728 --> 01:07:14.034
+that is going to come there.
+
+01:07:14.034 --> 01:07:17.026
+Well, maybe some people can think of NEAR as something like that.
+
+01:07:17.026 --> 01:07:19.554
+I do not know what the social consensus is.
+
+01:07:19.554 --> 01:07:23.706
+I do not feel that there is a social consensus yet about NEAR,
+
+01:07:23.706 --> 01:07:28.983
+but these are some options. I think that answering the question of what the community
+
+01:07:28.983 --> 01:07:35.530
+is going to agree on NEAR being, that's not a question to me,
+
+01:07:35.530 --> 01:07:45.517
+it's a question to all of you. Express your opinions, and let's find together what NEAR is.
+
+01:07:45.517 --> 01:07:48.070
+Yeah. Good. Thanks, Alex.
+
+01:07:48.070 --> 01:07:50.535
+Thanks, Max.

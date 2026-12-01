@@ -1,6 +1,6 @@
 ---
 title: "NEAR Is Ethereum 2.0 — Alex Shevchenko"
-description: "My first interview with Alex Shevchenko, founder of Aurora and builder of NEAR Intents."
+description: "My first interview with Alex Shevchenko, GM of NEAR Intents."
 tags: ["near", "crypto", "privacy", "ai", "zcash", "podcast"]
 date: 2026-12-01
 episode: 9
